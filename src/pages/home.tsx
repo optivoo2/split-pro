@@ -21,7 +21,7 @@ import { Button } from '~/components/ui/button';
 import { env } from '~/env';
 
 import { customServerSideTranslations } from '~/utils/i18n/server';
-import { useSession, signOut } from 'next-auth/react';
+import { signOut, useSession } from 'next-auth/react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
 
 export default function Home() {

@@ -48,7 +48,7 @@ export const PixPaymentButton: React.FC<PixPaymentButtonProps> = ({
   };
 
   const handleConfirmPayment = async () => {
-    if (!paymentData?.payment?.correlationId) return;
+    if (!paymentData?.payment?.correlationId) {return;}
 
     try {
       await confirmPaymentMutation.mutateAsync({

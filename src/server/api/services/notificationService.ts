@@ -119,7 +119,7 @@ export async function sendExpensePushNotification(expenseId: string) {
     // WhatsApp notifications
     ...usersWithWhatsApp.map(async (userWA) => {
       const participant = participants.find(p => p.userId === userWA.userId);
-      if (!participant) return;
+      if (!participant) {return;}
 
       try {
         // Send expense info
@@ -138,7 +138,7 @@ export async function sendExpensePushNotification(expenseId: string) {
           const receiverPix = await db.userPixKey.findFirst({
             where: { userId: expense.paidBy, isActive: true },
           });
-          if (!receiverPix) return;
+          if (!receiverPix) {return;}
 
           // Create Pix payment (non-custodial; QR can be static fallback)
           const { pixPaymentService } = await import('~/server/services/pixPaymentService');

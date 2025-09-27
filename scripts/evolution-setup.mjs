@@ -12,7 +12,7 @@ try {
   const r = await fetch(url, { method: 'POST' });
   const text = await r.text();
   console.log(text);
-  if (!r.ok) process.exit(1);
+  if (!r.ok) {process.exit(1);}
 } catch (e) {
   console.error('Failed to call setup endpoint:', e?.message || e);
   process.exit(1);

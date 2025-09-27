@@ -10,7 +10,16 @@
 import { TRPCError, initTRPC } from '@trpc/server';
 import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 import { type Session } from 'next-auth';
-const superjson = require('superjson');
+let superjson: any;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  superjson = require('superjson');
+} catch {
+  superjson = {
+    serialize: (v: unknown) => ({ json: v }),
+    deserialize: (v: any) => v?.json ?? v,
+  };
+}
 import { ZodError, z } from 'zod';
 
 import { getServerAuthSession } from '~/server/auth';

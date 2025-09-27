@@ -32,7 +32,7 @@ export const OnboardingChat: React.FC = () => {
   };
 
   const onSavePix = async () => {
-    if (!canContinuePix) return;
+    if (!canContinuePix) {return;}
     setLoading(true);
     try {
       await addPixKey.mutateAsync({ pixKey: pixValue || 'RANDOM', pixKeyType: pixType });

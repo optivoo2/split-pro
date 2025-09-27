@@ -310,12 +310,12 @@ async function handleBalanceCommand(phoneNumber: string, userId: number) {
     const friendsDetails = await getCompleteFriendsDetails(userId);
     
     // Convert to WhatsApp format
-    const formattedBalances: Array<{
+    const formattedBalances: {
       friendName: string;
       amount: string;
       currency: string;
       type: 'owe' | 'owed';
-    }> = [];
+    }[] = [];
     
     Object.values(friendsDetails).forEach(friend => {
       friend.balances.forEach(balance => {
@@ -425,11 +425,11 @@ async function handleOptOutCommand(phoneNumber: string, userId: number) {
 
 // Payer clicked "Já paguei" — mark awaiting receiver confirmation and ping admin
 async function handlePayerClaim(correlationId: string, payerUserId: number, payerName: string) {
-  if (!correlationId) return;
+  if (!correlationId) {return;}
   const payment = await db.pixPayment.findFirst({ where: { correlationId } });
-  if (!payment) return;
-  if (payment.payerId !== payerUserId) return;
-  if (payment.status !== 'PENDING') return;
+  if (!payment) {return;}
+  if (payment.payerId !== payerUserId) {return;}
+  if (payment.status !== 'PENDING') {return;}
 
   await db.pixPayment.update({
     where: { id: payment.id },
@@ -438,7 +438,7 @@ async function handlePayerClaim(correlationId: string, payerUserId: number, paye
 
   // Notify receiver (admin) to confirm
   const receiverWA = await db.userWhatsApp.findUnique({ where: { userId: payment.receiverId } });
-  if (!receiverWA?.phoneNumber) return;
+  if (!receiverWA?.phoneNumber) {return;}
 
   const amountBRL = (Number(payment.amount) / 100).toFixed(2).replace('.', ',');
   const { whatsAppService } = await import('~/server/services/whatsAppService');
@@ -452,13 +452,13 @@ async function handlePayerClaim(correlationId: string, payerUserId: number, paye
 
 // Admin confirmed (yes/no)
 async function handleAdminConfirm(correlationId: string, adminUserId: number, isYes: boolean) {
-  if (!correlationId) return;
+  if (!correlationId) {return;}
   const payment = await db.pixPayment.findFirst({ where: { correlationId } });
-  if (!payment) return;
-  if (payment.receiverId !== adminUserId) return;
+  if (!payment) {return;}
+  if (payment.receiverId !== adminUserId) {return;}
 
   if (isYes) {
-    if (payment.status === 'CONFIRMED') return;
+    if (payment.status === 'CONFIRMED') {return;}
     await db.pixPayment.update({
       where: { id: payment.id },
       data: { status: 'CONFIRMED', confirmedAt: new Date() },

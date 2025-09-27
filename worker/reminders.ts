@@ -17,11 +17,11 @@ function toBRL(amount: bigint): string {
 async function sendReminderForPayment(p: any) {
   // Get receiver pix key
   const receiverPix = await db.userPixKey.findFirst({ where: { userId: p.receiverId, isActive: true } });
-  if (!receiverPix) return;
+  if (!receiverPix) {return;}
 
   // Get payer WhatsApp
   const payerWA = await db.userWhatsApp.findUnique({ where: { userId: p.payerId } });
-  if (!payerWA?.phoneNumber) return;
+  if (!payerWA?.phoneNumber) {return;}
 
   await whatsAppService.sendPaymentRequest(payerWA.phoneNumber, {
     amount: toBRL(p.amount as bigint),

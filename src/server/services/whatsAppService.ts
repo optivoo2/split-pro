@@ -1,6 +1,6 @@
 import { env } from '~/env';
 import { db } from '~/server/db';
-import { evolutionApiClient, type EvolutionApiClient } from '~/server/integrations/evolutionClient';
+import { type EvolutionApiClient, evolutionApiClient } from '~/server/integrations/evolutionClient';
 
 interface WhatsAppButton {
   text: string;
@@ -39,8 +39,8 @@ class WhatsAppService {
    * Check if WhatsApp instance is connected
    */
   async checkConnection(): Promise<boolean> {
-    if (!env.WHATSAPP_ENABLED) return false;
-    if (!this.apiKey) return false;
+    if (!env.WHATSAPP_ENABLED) {return false;}
+    if (!this.apiKey) {return false;}
     const ok = await this.client.checkConnection();
     this.isConnected = ok;
     return ok;
@@ -61,8 +61,8 @@ class WhatsAppService {
           headers: { 'apikey': this.apiKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({ numbers: [digits] }),
         });
-        if (!r.ok) return undefined as undefined | { jid?: string; number?: string };
-        const arr = (await r.json()) as Array<{ exists: boolean; jid?: string; number?: string }>;
+        if (!r.ok) {return undefined as undefined | { jid?: string; number?: string };}
+        const arr = (await r.json()) as { exists: boolean; jid?: string; number?: string }[];
         const first = arr?.[0];
         return first && first.exists ? first : undefined;
       };
@@ -73,14 +73,14 @@ class WhatsAppService {
           headers: { 'apikey': this.apiKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({ numbers: [digits] }),
         });
-        if (!r.ok) return undefined as undefined | { jid?: string; number?: string };
-        const arr = (await r.json()) as Array<{ exists: boolean; jid?: string; number?: string }>;
+        if (!r.ok) {return undefined as undefined | { jid?: string; number?: string };}
+        const arr = (await r.json()) as { exists: boolean; jid?: string; number?: string }[];
         const first = arr?.[0];
         return first && first.exists ? first : undefined;
       };
 
       const first = await tryV2().catch(() => undefined) ?? await tryV1().catch(() => undefined);
-      if (first?.jid) return first.jid;
+      if (first?.jid) {return first.jid;}
     } catch (err) {
       console.warn('[WhatsApp] Number resolution error, falling back to formatter:', err);
     }
@@ -102,8 +102,8 @@ class WhatsAppService {
           headers: { 'apikey': this.apiKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({ numbers: [digits] }),
         });
-        if (!r.ok) return undefined as undefined | string;
-        const arr = (await r.json()) as Array<{ exists: boolean; number?: string }>;
+        if (!r.ok) {return undefined as undefined | string;}
+        const arr = (await r.json()) as { exists: boolean; number?: string }[];
         const first = arr?.[0];
         return first && first.exists && first.number ? first.number : undefined;
       };
@@ -113,22 +113,22 @@ class WhatsAppService {
           headers: { 'apikey': this.apiKey, 'Content-Type': 'application/json' },
           body: JSON.stringify({ numbers: [digits] }),
         });
-        if (!r.ok) return undefined as undefined | string;
-        const arr = (await r.json()) as Array<{ exists: boolean; number?: string }>;
+        if (!r.ok) {return undefined as undefined | string;}
+        const arr = (await r.json()) as { exists: boolean; number?: string }[];
         const first = arr?.[0];
         return first && first.exists && first.number ? first.number : undefined;
       };
 
       const resolved = await tryV2().catch(() => undefined) ?? await tryV1().catch(() => undefined);
-      if (resolved) return resolved;
+      if (resolved) {return resolved;}
     } catch (err) {
       console.warn('[WhatsApp] Number resolution error:', err);
     }
 
     // Fallback to sanitized digits — keep E.164 for BR mobiles (55 + DDD + 9 + number)
     const onlyDigits = phone.replace(/\D/g, '');
-    if (onlyDigits.startsWith('55')) return onlyDigits;
-    if (onlyDigits.length === 11) return `55${onlyDigits}`; // add country code
+    if (onlyDigits.startsWith('55')) {return onlyDigits;}
+    if (onlyDigits.length === 11) {return `55${onlyDigits}`;} // add country code
     return onlyDigits;
   }
 
@@ -470,12 +470,12 @@ class WhatsAppService {
    */
   async sendBalanceSummary(
     phoneNumber: string,
-    balances: Array<{
+    balances: {
       friendName: string;
       amount: string;
       currency: string;
       type: 'owe' | 'owed';
-    }>
+    }[]
   ): Promise<boolean> {
     let message = `💰 *PIXME - Seus Saldos*\n\n`;
 

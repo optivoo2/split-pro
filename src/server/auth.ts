@@ -11,7 +11,6 @@ import { env } from '~/env';
 import { db } from '~/server/db';
 
 import { sendSignUpEmail } from './mailer';
-import { getBaseUrl } from '~/utils/api';
 import type { OAuthConfig } from 'next-auth/providers/oauth';
 
 /**
@@ -94,7 +93,8 @@ export const authOptions: NextAuthOptions = {
         });
 
         if (!existingUser) {
-          return `${getBaseUrl()}/auth/signin?error=SignupDisabled`;
+          const baseUrl = process.env.NEXTAUTH_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:3000');
+          return `${baseUrl}/auth/signin?error=SignupDisabled`;
         }
       }
 

@@ -4,7 +4,7 @@ import { SplitType } from '@prisma/client';
 
 function computeEqualShares(userIds: number[], total: bigint) {
   const n = userIds.length;
-  if (n === 0) return [] as { userId: number; amount: bigint }[];
+  if (n === 0) {return [] as { userId: number; amount: bigint }[];}
   const base = total / BigInt(n);
   const remainder = total % BigInt(n);
   return userIds.map((uid, idx) => ({ userId: uid, amount: base + (idx < Number(remainder) ? 1n : 0n) }));
@@ -33,7 +33,7 @@ async function run() {
   for (const r of due) {
     try {
       // Use stored snapshot of participants if available; else equal across current members
-      let participants: Array<{ userId: number; amount: bigint }> = [];
+      let participants: { userId: number; amount: bigint }[] = [];
       try {
         const parsed = (r as any).participants as any;
         if (Array.isArray(parsed) && parsed.length > 0) {

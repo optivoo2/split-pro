@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'next-i18next';
 import { toast } from 'sonner';
-import { Phone, MessageCircle, Check, X, AlertCircle } from 'lucide-react';
+import { AlertCircle, Check, MessageCircle, Phone, X } from 'lucide-react';
 import { AccountButton } from './AccountButton';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';

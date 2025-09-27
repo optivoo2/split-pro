@@ -167,8 +167,7 @@ const Home: NextPage<{
             </div>
           )}
           
-          <div className="mb-6 flex items-center gap-4">
-          </div>
+          <div className="mb-6 flex items-center gap-4" />
 
           {providers
             .filter((provider) => 'email' !== provider.id)

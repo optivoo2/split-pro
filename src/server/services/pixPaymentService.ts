@@ -153,7 +153,7 @@ export class PixPaymentService {
         if ((crc & 0x8000) !== 0) {
           crc = (crc << 1) ^ polynomial;
         } else {
-          crc = crc << 1;
+          crc <<= 1;
         }
       }
     }

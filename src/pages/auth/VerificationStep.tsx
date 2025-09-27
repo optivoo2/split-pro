@@ -14,7 +14,7 @@ const VerificationStep: FC<VerificationStepProps> = ({ feedbackEmail, email, cal
   const { t } = useTranslation();
 
   const resend = useCallback(async () => {
-    if (!email) return;
+    if (!email) {return;}
     await signIn('email', { email: email.toLowerCase(), callbackUrl, redirect: false });
   }, [email, callbackUrl]);
 

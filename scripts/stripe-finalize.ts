@@ -36,7 +36,7 @@ async function main(): Promise<void> {
     'Content-Type': 'application/x-www-form-urlencoded',
   };
 
-  const toForm = (entries: Array<[string, string]>): string =>
+  const toForm = (entries: [string, string][]): string =>
     entries
       .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
       .join('&');
@@ -46,11 +46,11 @@ async function main(): Promise<void> {
       ? '?' + Object.entries(query).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&')
       : '';
     const res = await fetch(`${API}${path}${q}`, { method: 'GET', headers });
-    if (!res.ok) throw new Error(`GET ${path} falhou: ${res.status}`);
+    if (!res.ok) {throw new Error(`GET ${path} falhou: ${res.status}`);}
     return (await res.json()) as T;
   }
 
-  async function stripePost<T>(path: string, form: Array<[string, string]> = []): Promise<T> {
+  async function stripePost<T>(path: string, form: [string, string][] = []): Promise<T> {
     const res = await fetch(`${API}${path}`, { method: 'POST', headers, body: toForm(form) });
     if (!res.ok) {
       const body = await res.text();
@@ -61,7 +61,7 @@ async function main(): Promise<void> {
 
   try {
     // 1) Verifica se já existe endpoint com a mesma URL
-    const existing = await stripeGet<{ data: Array<any> }>('/v1/webhook_endpoints', { limit: '100' });
+    const existing = await stripeGet<{ data: any[] }>('/v1/webhook_endpoints', { limit: '100' });
     const found = existing.data.find((e) => e.url === webhookUrl);
 
     let endpoint: any;

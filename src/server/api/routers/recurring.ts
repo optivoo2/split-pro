@@ -8,7 +8,7 @@ import { toSafeBigInt } from '~/utils/numbers';
 
 function computeEqualShares(userIds: number[], total: bigint) {
   const n = userIds.length;
-  if (n === 0) return [] as { userId: number; amount: bigint }[];
+  if (n === 0) {return [] as { userId: number; amount: bigint }[];}
   const base = total / BigInt(n);
   const remainder = total % BigInt(n);
   return userIds.map((uid, idx) => ({ userId: uid, amount: base + (idx < Number(remainder) ? 1n : 0n) }));
@@ -129,7 +129,7 @@ export const recurringRouter = createTRPCRouter({
     )
     .mutation(async ({ input, ctx }) => {
       const rec = await db.recurringExpense.findUnique({ where: { id: input.id } });
-      if (!rec) throw new Error('Recorrência não encontrada');
+      if (!rec) {throw new Error('Recorrência não encontrada');}
       const group = await db.group.findUnique({ where: { id: rec.groupId ?? 0 }, select: { userId: true, id: true } });
       if (!group || group.userId !== ctx.session.user.id) {
         throw new Error('Apenas o administrador do grupo pode editar recorrências');
@@ -150,7 +150,7 @@ export const recurringRouter = createTRPCRouter({
           .filter((p) => allowed.has(p.userId))
           .map((p) => ({ userId: p.userId, amount: toSafeBigInt(p.amount) }));
         const sum = parsed.reduce((acc, p) => acc + p.amount, 0n);
-        if (sum !== amount) throw new Error('A soma dos valores não corresponde ao total');
+        if (sum !== amount) {throw new Error('A soma dos valores não corresponde ao total');}
         participants = parsed;
       }
 

@@ -111,10 +111,10 @@ export const userRouter = createTRPCRouter({
       // Merge unique by id, exclude self
       const map = new Map<number, any>();
       for (const gm of coMembers) {
-        if (gm.userId !== me) map.set(gm.userId, gm.user);
+        if (gm.userId !== me) {map.set(gm.userId, gm.user);}
       }
       for (const f of friends) {
-        if (f.id !== me) map.set(f.id, f);
+        if (f.id !== me) {map.set(f.id, f);}
       }
 
       let users = Array.from(map.values());
@@ -136,7 +136,7 @@ export const userRouter = createTRPCRouter({
         // Load WA phones for candidates only when needed
         const wa = await db.userWhatsApp.findMany({ where: { userId: { in: users.map((u) => u.id) } } });
         const waMap = new Map<number, string>();
-        for (const w of wa) waMap.set((w as any).userId, (w as any).phoneNumber);
+        for (const w of wa) {waMap.set((w as any).userId, (w as any).phoneNumber);}
 
         users = users.filter((u) => {
           const name = (u.name ?? '').toLowerCase();
@@ -256,7 +256,7 @@ export const userRouter = createTRPCRouter({
       if (input.sendInviteWhatsApp) {
         try {
           const { whatsAppService } = await import('~/server/services/whatsAppService');
-          await whatsAppService.sendMessage(e164, '👋 Você foi convidado para participar de um grupo no PIXME.\n\nPara receber notificações por WhatsApp, responda \"SIM\" para confirmar. Você pode sair a qualquer momento enviando \"parar\".');
+          await whatsAppService.sendMessage(e164, '👋 Você foi convidado para participar de um grupo no PIXME.\n\nPara receber notificações por WhatsApp, responda "SIM" para confirmar. Você pode sair a qualquer momento enviando "parar".');
         } catch (e) {
           // best-effort only
           console.error('Falha ao enviar opt-in WhatsApp:', e);

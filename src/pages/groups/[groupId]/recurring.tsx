@@ -32,7 +32,7 @@ const RecurringPage: NextPageWithUser = () => {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const onSubmit = useCallback(async () => {
-    if (!groupId || !name.trim() || !amount.trim()) return;
+    if (!groupId || !name.trim() || !amount.trim()) {return;}
     const participantsUserIds = Object.entries(selected)
       .filter(([, v]) => v)
       .map(([k]) => parseInt(k));
@@ -75,7 +75,7 @@ const RecurringPage: NextPageWithUser = () => {
     const pctVals: Record<number, string> = {};
     try {
       const total = Number(r.amount) / 100;
-      const parts = (r as any).participants as Array<{ userId: number; amount: any }>;
+      const parts = (r as any).participants as { userId: number; amount: any }[];
       for (const p of parts) {
         selectedMap[p.userId] = true;
         if (r.splitType === 'EXACT') {

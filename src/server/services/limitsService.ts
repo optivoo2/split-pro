@@ -5,7 +5,7 @@
 
 import { addMonths, startOfMonth } from 'date-fns';
 import { db } from '~/server/db';
-import { getPlanLimits, checkLimit, type LimitCheckResult } from '~/lib/limits';
+import { type LimitCheckResult, checkLimit, getPlanLimits } from '~/lib/limits';
 
 export class LimitsService {
   /**

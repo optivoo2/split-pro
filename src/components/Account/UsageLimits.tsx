@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/com
 import { Badge } from '~/components/ui/badge';
 import { api } from '~/utils/api';
 import { formatLimit, isUnlimited } from '~/lib/limits';
-import { Crown, Users, Receipt, MessageCircle } from 'lucide-react';
+import { Crown, MessageCircle, Receipt, Users } from 'lucide-react';
 
 export const UsageLimits: React.FC = () => {
   const { t } = useTranslation();
@@ -22,9 +22,9 @@ export const UsageLimits: React.FC = () => {
         </CardHeader>
         <CardContent>
           <div className="animate-pulse space-y-3">
-            <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-            <div className="h-2 bg-gray-200 rounded"></div>
-            <div className="h-2 bg-gray-200 rounded w-1/2"></div>
+            <div className="h-4 bg-gray-200 rounded w-3/4" />
+            <div className="h-2 bg-gray-200 rounded" />
+            <div className="h-2 bg-gray-200 rounded w-1/2" />
           </div>
         </CardContent>
       </Card>
@@ -39,13 +39,13 @@ export const UsageLimits: React.FC = () => {
   const planName = plan === 'beta-free' ? 'Beta Gratuito' : plan;
 
   const calculateProgress = (current: number, limit: number): number => {
-    if (isUnlimited(limit)) return 0;
+    if (isUnlimited(limit)) {return 0;}
     return Math.min((current / limit) * 100, 100);
   };
 
   const getProgressColor = (progress: number): string => {
-    if (progress >= 90) return 'bg-red-500';
-    if (progress >= 75) return 'bg-yellow-500';
+    if (progress >= 90) {return 'bg-red-500';}
+    if (progress >= 75) {return 'bg-yellow-500';}
     return 'bg-green-500';
   };
 

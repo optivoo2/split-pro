@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '~/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '~/components/ui/dialog';
 import { Button } from '~/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
-import { InfoIcon, AlertTriangle, CheckCircle, Copy, ExternalLink } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Copy, ExternalLink, InfoIcon } from 'lucide-react';
 import { formatCurrency } from '~/utils/numbers';
 import { toast } from 'sonner';
 

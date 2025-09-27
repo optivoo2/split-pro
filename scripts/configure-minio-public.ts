@@ -1,4 +1,4 @@
-import { S3Client, PutBucketCorsCommand, PutBucketPolicyCommand } from '@aws-sdk/client-s3';
+import { PutBucketCorsCommand, PutBucketPolicyCommand, S3Client } from '@aws-sdk/client-s3';
 
 const ACCESS_KEY = process.env.R2_ACCESS_KEY || 'splitpro';
 const SECRET_KEY = process.env.R2_SECRET_KEY || 'password';

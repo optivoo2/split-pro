@@ -27,7 +27,7 @@ export const ShareOnboardingMessage: React.FC = () => {
 
   const waUrl = useMemo(() => {
     const clean = phone.replace(/\D/g, '');
-    if (!clean) return undefined;
+    if (!clean) {return undefined;}
     const encoded = encodeURIComponent(msg);
     return `https://wa.me/${clean}?text=${encoded}`;
   }, [phone, msg]);

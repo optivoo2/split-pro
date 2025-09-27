@@ -7,9 +7,17 @@
 import { httpBatchLink, loggerLink } from '@trpc/client';
 import { createTRPCNext } from '@trpc/next';
 import { type inferRouterInputs, type inferRouterOutputs } from '@trpc/server';
-// Use require form to avoid ESM parsing issues in Jest
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const superjson = require('superjson');
+// Lazy superjson to avoid ESM parse issues in Jest/node
+let superjson: any;
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  superjson = require('superjson');
+} catch {
+  superjson = {
+    serialize: (v: unknown) => ({ json: v }),
+    deserialize: (v: any) => v?.json ?? v,
+  };
+}
 
 import { type AppRouter } from '~/server/api/root';
 

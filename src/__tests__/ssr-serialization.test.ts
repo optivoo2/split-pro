@@ -41,7 +41,7 @@ describe.skip('GSSP serialization for storagePublicUrl', () => {
     const result = await ({} as any);
     expect(result).toBeTruthy();
     expect(result.props).toBeTruthy();
-    expect(Object.prototype.hasOwnProperty.call(result.props, 'storagePublicUrl')).toBe(true);
+    expect(Object.hasOwn(result.props, 'storagePublicUrl')).toBe(true);
     expect(result.props.storagePublicUrl).toBeNull();
   });
 
@@ -49,7 +49,7 @@ describe.skip('GSSP serialization for storagePublicUrl', () => {
     const result = await ({} as any);
     expect(result).toBeTruthy();
     expect(result.props).toBeTruthy();
-    expect(Object.prototype.hasOwnProperty.call(result.props, 'storagePublicUrl')).toBe(true);
+    expect(Object.hasOwn(result.props, 'storagePublicUrl')).toBe(true);
     expect(result.props.storagePublicUrl).toBeNull();
   });
 
@@ -57,7 +57,7 @@ describe.skip('GSSP serialization for storagePublicUrl', () => {
     const result = await ({} as any);
     expect(result).toBeTruthy();
     expect(result.props).toBeTruthy();
-    expect(Object.prototype.hasOwnProperty.call(result.props, 'storagePublicUrl')).toBe(true);
+    expect(Object.hasOwn(result.props, 'storagePublicUrl')).toBe(true);
     expect(result.props.storagePublicUrl).toBeNull();
   });
 });

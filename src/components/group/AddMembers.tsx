@@ -111,7 +111,7 @@ const AddMembers: React.FC<{
   }
 
   async function onAddPhoneClick(sendInviteWhatsApp = true) {
-    if (!isBRPhone) return;
+    if (!isBRPhone) {return;}
     try {
       const tokens = inputValue
         .split(/[\s,]+/)
@@ -121,7 +121,7 @@ const AddMembers: React.FC<{
       const created: Record<number, boolean> = { ...userIds };
       for (const token of tokens) {
         const user = await addPhoneMutation.mutateAsync({ phone: token, sendInviteWhatsApp });
-        if (user?.id) created[user.id] = true;
+        if (user?.id) {created[user.id] = true;}
       }
       onSave(created);
     } catch (e) {

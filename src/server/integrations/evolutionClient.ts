@@ -1,6 +1,6 @@
 import { env } from '~/env';
 
-type Button = { type: 'reply' | 'url'; id: string; text: string; url?: string };
+interface Button { type: 'reply' | 'url'; id: string; text: string; url?: string }
 
 export class EvolutionApiClient {
   private baseUrl: string;
@@ -21,7 +21,7 @@ export class EvolutionApiClient {
       const r = await fetch(`${this.baseUrl}/instance/connectionState/${this.instance}`, {
         headers: this.headers(),
       });
-      if (!r.ok) return false;
+      if (!r.ok) {return false;}
       const data = await r.json().catch(() => ({} as any));
       return (data?.instance?.state ?? data?.state) === 'open';
     } catch {
@@ -29,13 +29,13 @@ export class EvolutionApiClient {
     }
   }
 
-  async resolveNumbers(numbers: string[]): Promise<Array<{ exists: boolean; number?: string; jid?: string }>> {
+  async resolveNumbers(numbers: string[]): Promise<{ exists: boolean; number?: string; jid?: string }[]> {
     const r = await fetch(`${this.baseUrl}/chat/whatsappNumbers/${this.instance}`, {
       method: 'POST',
       headers: this.headers(),
       body: JSON.stringify({ numbers: numbers.map((n) => n.replace(/\D/g, '')) }),
     });
-    if (!r.ok) return numbers.map(() => ({ exists: false }));
+    if (!r.ok) {return numbers.map(() => ({ exists: false }));}
     return (await r.json()) as any[];
   }
 
@@ -88,7 +88,7 @@ export class EvolutionApiClient {
         payloadV2,
         payloadV1,
       );
-      if (r.ok) return true;
+      if (r.ok) {return true;}
       // v2 failed, continue with v1 splitting fallback below
     }
 
@@ -136,14 +136,14 @@ export class EvolutionApiClient {
         headers: this.headers(),
         body: JSON.stringify({ url, events }),
       });
-      if (r2.ok) return { ok: true, supported: true };
+      if (r2.ok) {return { ok: true, supported: true };}
       // Try v1
       const r1 = await fetch(`${this.baseUrl}/webhook/set`, {
         method: 'POST',
         headers: this.headers(),
         body: JSON.stringify({ url, events, enabled: true }),
       });
-      if (r1.ok) return { ok: true, supported: true };
+      if (r1.ok) {return { ok: true, supported: true };}
       return { ok: false, supported: !(r1.status === 404 && r2.status === 404) };
     } catch {
       return { ok: false, supported: false };
@@ -158,12 +158,12 @@ export class EvolutionApiClient {
     // prefer version
     if (this.versionPref === '2') {
       const r2 = await this.tryPost(urlV2, payloadV2);
-      if (r2.ok) return r2;
+      if (r2.ok) {return r2;}
       const r1 = await this.tryPost(urlV1, payloadV1);
       return r1.ok ? r1 : r1;
     }
     const r1 = await this.tryPost(urlV1, payloadV1);
-    if (r1.ok) return r1;
+    if (r1.ok) {return r1;}
     const r2 = await this.tryPost(urlV2, payloadV2);
     return r2.ok ? r2 : r1;
   }
@@ -171,7 +171,7 @@ export class EvolutionApiClient {
   private async tryPost(url: string, payload: any): Promise<{ ok: boolean; errorText?: string }> {
     try {
       const r = await fetch(url, { method: 'POST', headers: this.headers(), body: JSON.stringify(payload) });
-      if (r.ok) return { ok: true };
+      if (r.ok) {return { ok: true };}
       return { ok: false, errorText: await r.text().catch(() => '') };
     } catch (e: any) {
       return { ok: false, errorText: String(e?.message || e) };

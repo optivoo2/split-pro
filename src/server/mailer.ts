@@ -42,9 +42,9 @@ const getTransporter = () => {
 };
 
 const getResend = () => {
-  if (resendClient) return resendClient;
+  if (resendClient) {return resendClient;}
   const apiKey = env.RESEND_API_KEY || env.EMAIL_SERVER_PASSWORD; // fallback to SMTP key if provided
-  if (!apiKey) return null;
+  if (!apiKey) {return null;}
   resendClient = new Resend(apiKey);
   return resendClient;
 };

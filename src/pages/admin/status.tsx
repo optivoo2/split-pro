@@ -6,7 +6,7 @@ import { getServerAuthSession } from '~/server/auth';
 import { env } from '~/env';
 import { type NextPageWithUser } from '~/types';
 
-type AdminStatusProps = {
+interface AdminStatusProps {
   evoOk: boolean;
   evoInstance?: string | null;
   failedCount: number;
@@ -14,7 +14,7 @@ type AdminStatusProps = {
   webhookStatus?: string;
   recentWebhookEvents: Array<{ id: string; event: string; createdAt: string }>;
   connectionHistory: Array<{ id: string; createdAt: string; details?: any }>;
-};
+}
 
 const AdminStatusPage: NextPageWithUser<AdminStatusProps> = ({ user, evoOk, evoInstance, failedCount, messagesLast24h, recentWebhookEvents, connectionHistory }) => {
   return (

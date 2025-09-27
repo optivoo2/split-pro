@@ -1,18 +1,28 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-import { env } from '~/env';
+// env is imported dynamically in functions to respect test-time mocks
 import { FILE_SIZE_LIMIT } from '~/lib/constants';
 
 let S3: S3Client | null = null;
 
-export const isStorageConfigured = () =>
-  env.R2_URL && env.R2_ACCESS_KEY && env.R2_SECRET_KEY && env.R2_BUCKET;
+export const isStorageConfigured = async () => {
+  const { env } = await import('~/env');
+  return !!(env.R2_URL && env.R2_ACCESS_KEY && env.R2_SECRET_KEY && env.R2_BUCKET);
+};
 
 // console.log(isStorageConfigured());
 
-const getClient = () => {
-  if (!S3 && env.R2_URL && env.R2_ACCESS_KEY && env.R2_SECRET_KEY && env.R2_BUCKET) {
+const getClient = async () => {
+  const { env } = await import('~/env');
+  const configured = !!(env.R2_URL && env.R2_ACCESS_KEY && env.R2_SECRET_KEY && env.R2_BUCKET);
+  // If not configured, ensure cached client is cleared (helps tests that mock env)
+  if (!configured) {
+    S3 = null;
+    return null;
+  }
+
+  if (!S3) {
     S3 = new S3Client({
       region: 'auto',
       endpoint: env.R2_URL,
@@ -28,7 +38,8 @@ const getClient = () => {
 };
 
 export const getDocumentUploadUrl = async (key: string, fileType: string, fileSize: number) => {
-  const s3Client = getClient();
+  const { env } = await import('~/env');
+  const s3Client = await getClient();
 
   if (!s3Client) {
     throw new Error('R2 is not configured');

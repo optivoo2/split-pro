@@ -1,0 +1,63 @@
+---
+globs: *.tsx,*.jsx,pages/**/*,src/pages/**/*
+---
+
+# Next.js Development Rules
+
+## Next.js 15 with App Router Patterns
+
+This project uses Next.js 15 with the Pages Router pattern. Follow these conventions:
+
+### Page Structure
+- All pages go in [src/pages/](mdc:src/pages/)
+- Use TypeScript for all page files
+- Export default function for page components
+- Use proper Next.js types: `GetServerSideProps`, `GetStaticProps`, etc.
+
+### API Routes
+- API routes in [src/pages/api/](mdc:src/pages/api/)
+- Use tRPC for type-safe APIs instead of raw API routes when possible
+- Follow RESTful conventions for remaining API routes
+- Implement proper error handling and status codes
+
+### Data Fetching
+- Use tRPC hooks for server state: `useQuery`, `useMutation`
+- Implement proper loading and error states
+- Use React Query for caching and synchronization
+- Prefer server-side rendering for SEO-critical pages
+
+### Authentication
+- Use NextAuth.js configured in [src/server/auth.ts](mdc:src/server/auth.ts)
+- Protect pages with `getServerSideProps` or middleware
+- Use `useSession` hook for client-side auth state
+- Support multiple providers: Google, OIDC, Authentik
+
+### Performance Optimization
+- Use Next.js Image component for optimized images
+- Implement proper meta tags and SEO
+- Use dynamic imports for code splitting
+- Leverage Next.js built-in optimizations
+
+### Environment Variables
+- Server variables defined in [src/env.ts](mdc:src/env.ts)
+- Use `NEXT_PUBLIC_` prefix for client-side variables
+- Validate all environment variables with Zod
+- Never commit sensitive environment variables
+
+### Internationalization
+- Use next-i18next for translations
+- Configure in [next-i18next.config.js](mdc:next-i18next.config.js)
+- Support multiple languages with community translations
+- Use `useTranslation` hook for client-side translations
+
+### PWA Support
+- Configured with `@ducanh2912/next-pwa`
+- Implement service worker for offline functionality
+- Use proper manifest and meta tags
+- Support push notifications
+
+### Build and Deployment
+- Use `pnpm build` for production builds
+- Configure Docker for containerized deployment
+- Use environment-specific configurations
+- Implement proper error boundaries and monitoring

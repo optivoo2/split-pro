@@ -1,0 +1,62 @@
+---
+globs: prisma/**/*,src/server/**/*,*.prisma
+---
+
+# Database and Prisma Rules
+
+## Prisma ORM Configuration
+
+This project uses Prisma as the ORM with PostgreSQL. Follow these patterns:
+
+### Schema Management
+- Database schema in [prisma/schema.prisma](mdc:prisma/schema.prisma)
+- Use `pnpm db:dev` for development migrations
+- Use `pnpm db:push` for schema changes during development
+- Use `pnpm prisma:prod` for production deployments
+
+### Database Operations
+- Always use the Prisma client from [src/server/db.ts](mdc:src/server/db.ts)
+- Use transactions for multi-table operations
+- Implement proper error handling for database operations
+- Use connection pooling for production
+
+### Data Modeling
+- Use descriptive model names (PascalCase)
+- Implement proper relationships with foreign keys
+- Use enums for fixed value sets
+- Add indexes for frequently queried fields
+- Use composite unique constraints where appropriate
+
+### Query Optimization
+- Use `select` to limit returned fields
+- Implement proper pagination with `skip` and `take`
+- Use `include` and `select` for related data
+- Avoid N+1 queries with proper `include` statements
+- Use raw queries only when necessary
+
+### Type Safety
+- Generate Prisma client with `pnpm generate`
+- Use generated types for type safety
+- Create custom types for complex queries
+- Use Prisma's type inference for better DX
+
+### Migration Best Practices
+- Create migrations for schema changes
+- Test migrations on development data
+- Use descriptive migration names
+- Backup production data before migrations
+- Use `prisma migrate deploy` for production
+
+### Security Considerations
+- Never expose raw database queries to client
+- Use Prisma's built-in SQL injection protection
+- Implement proper access control in tRPC procedures
+- Validate all inputs before database operations
+- Use environment variables for database credentials
+
+### Common Patterns
+- Use soft deletes with `deletedAt` fields
+- Implement audit trails with `createdAt` and `updatedAt`
+- Use UUIDs for public-facing IDs
+- Implement proper cascading deletes
+- Use database-level constraints for data integrity

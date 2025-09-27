@@ -89,11 +89,11 @@ export async function createExpense(
       operations.push(
         db.groupBalance.upsert({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId,
               currency,
               userId: paidBy,
-              firendId: participant.userId,
+              friendId: participant.userId,
             },
           },
           update: {
@@ -105,7 +105,7 @@ export async function createExpense(
             groupId,
             currency,
             userId: paidBy,
-            firendId: participant.userId,
+            friendId: participant.userId,
             amount: -participant.amount,
           },
         }),
@@ -115,10 +115,10 @@ export async function createExpense(
       operations.push(
         db.groupBalance.upsert({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId,
               currency,
-              firendId: paidBy,
+              friendId: paidBy,
               userId: participant.userId,
             },
           },
@@ -131,7 +131,7 @@ export async function createExpense(
             groupId,
             currency,
             userId: participant.userId,
-            firendId: paidBy,
+            friendId: paidBy,
             amount: participant.amount, // Negative because it's the opposite balance
           },
         }),
@@ -274,11 +274,11 @@ export async function deleteExpense(expenseId: string, deletedBy: number) {
         operations.push(
           db.groupBalance.upsert({
             where: {
-              groupId_currency_firendId_userId: {
+              groupId_currency_friendId_userId: {
                 groupId: expense.groupId,
                 currency: expense.currency,
                 userId: expense.paidBy,
-                firendId: participant.userId,
+                friendId: participant.userId,
               },
             },
             create: {
@@ -286,7 +286,7 @@ export async function deleteExpense(expenseId: string, deletedBy: number) {
               groupId: expense.groupId,
               currency: expense.currency,
               userId: expense.paidBy,
-              firendId: participant.userId,
+              friendId: participant.userId,
             },
             update: {
               amount: {
@@ -299,11 +299,11 @@ export async function deleteExpense(expenseId: string, deletedBy: number) {
         operations.push(
           db.groupBalance.upsert({
             where: {
-              groupId_currency_firendId_userId: {
+              groupId_currency_friendId_userId: {
                 groupId: expense.groupId,
                 currency: expense.currency,
                 userId: participant.userId,
-                firendId: expense.paidBy,
+                friendId: expense.paidBy,
               },
             },
             create: {
@@ -311,7 +311,7 @@ export async function deleteExpense(expenseId: string, deletedBy: number) {
               groupId: expense.groupId,
               currency: expense.currency,
               userId: participant.userId,
-              firendId: expense.paidBy,
+              friendId: expense.paidBy,
             },
             update: {
               amount: {
@@ -414,11 +414,11 @@ export async function editExpense(
         operations.push(
           db.groupBalance.update({
             where: {
-              groupId_currency_firendId_userId: {
+              groupId_currency_friendId_userId: {
                 groupId: expense.groupId,
                 currency: expense.currency,
                 userId: expense.paidBy,
-                firendId: participant.userId,
+                friendId: participant.userId,
               },
             },
             data: {
@@ -432,11 +432,11 @@ export async function editExpense(
         operations.push(
           db.groupBalance.update({
             where: {
-              groupId_currency_firendId_userId: {
+              groupId_currency_friendId_userId: {
                 groupId: expense.groupId,
                 currency: expense.currency,
                 userId: participant.userId,
-                firendId: expense.paidBy,
+                friendId: expense.paidBy,
               },
             },
             data: {
@@ -536,11 +536,11 @@ export async function editExpense(
       operations.push(
         db.groupBalance.upsert({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId: expense.groupId,
               currency,
               userId: paidBy,
-              firendId: participant.userId,
+              friendId: participant.userId,
             },
           },
           create: {
@@ -548,7 +548,7 @@ export async function editExpense(
             groupId: expense.groupId,
             currency,
             userId: paidBy,
-            firendId: participant.userId,
+            friendId: participant.userId,
           },
           update: {
             amount: {
@@ -561,11 +561,11 @@ export async function editExpense(
       operations.push(
         db.groupBalance.upsert({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId: expense.groupId,
               currency,
               userId: participant.userId,
-              firendId: paidBy,
+              friendId: paidBy,
             },
           },
           create: {
@@ -573,7 +573,7 @@ export async function editExpense(
             groupId: expense.groupId,
             currency,
             userId: participant.userId,
-            firendId: paidBy,
+            friendId: paidBy,
           },
           update: {
             amount: {
@@ -616,7 +616,7 @@ async function updateGroupExpenseForIfBalanceIsZero(
     await db.groupBalance.updateMany({
       where: {
         userId,
-        firendId: {
+        friendId: {
           in: friendIds,
         },
         currency,
@@ -631,7 +631,7 @@ async function updateGroupExpenseForIfBalanceIsZero(
         userId: {
           in: friendIds,
         },
-        firendId: userId,
+        friendId: userId,
         currency,
       },
       data: {
@@ -735,11 +735,11 @@ export async function recalculateGroupBalances(groupId: number) {
       operations.push(
         db.groupBalance.update({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId,
               currency: groupExpense.currency,
               userId: groupExpense.paidBy,
-              firendId: participant.userId,
+              friendId: participant.userId,
             },
           },
           data: {
@@ -750,11 +750,11 @@ export async function recalculateGroupBalances(groupId: number) {
         }),
         db.groupBalance.update({
           where: {
-            groupId_currency_firendId_userId: {
+            groupId_currency_friendId_userId: {
               groupId,
               currency: groupExpense.currency,
               userId: participant.userId,
-              firendId: groupExpense.paidBy,
+              friendId: groupExpense.paidBy,
             },
           },
           data: {

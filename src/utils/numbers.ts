@@ -22,7 +22,7 @@ export function toSafeBigInt(num: number | string) {
   }
 }
 
-export function toUIString(num = 0n, signed = false, currencyCode: CurrencyCode = 'USD') {
+export function toUIString(num = 0n, signed = false, currencyCode: CurrencyCode = 'BRL') {
   const { decimalDigits } = CURRENCIES[currencyCode];
   const maxDecimals = 10n ** BigInt(decimalDigits);
   const decimalPart = num % 100n;
@@ -113,3 +113,10 @@ export const BigMath = {
 
 export const bigIntReplacer = (key: string, value: any): any =>
   typeof value === 'bigint' ? value.toString() : value;
+
+// Format currency for Brazilian Real (BRL)
+export function formatCurrency(amount: bigint, currencyCode: CurrencyCode = 'BRL'): string {
+  const { symbol } = CURRENCIES[currencyCode];
+  const formattedValue = toUIString(amount, false, currencyCode);
+  return `${symbol} ${formattedValue}`;
+}

@@ -63,6 +63,10 @@ export const UserInput: React.FC<{
         image: null,
         currency: 'USD',
         preferredLanguage: '',
+        plan: 'beta-free',
+        planExpiresAt: null,
+        onboardingCompleted: false,
+        onboardingAnswers: null,
       });
     }
   };

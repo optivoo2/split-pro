@@ -4,7 +4,6 @@ import {
   DownloadCloud,
   FileDown,
   HeartHandshakeIcon,
-  Languages,
   Star,
 } from 'lucide-react';
 import type { GetServerSideProps } from 'next';
@@ -16,10 +15,12 @@ import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { AccountButton } from '~/components/Account/AccountButton';
 import { DownloadAppDrawer } from '~/components/Account/DownloadAppDrawer';
-import { LanguagePicker } from '~/components/Account/LanguagePicker';
 import { SubmitFeedback } from '~/components/Account/SubmitFeedback';
 import { SubscribeNotification } from '~/components/Account/SubscribeNotification';
 import { UpdateName } from '~/components/Account/UpdateName';
+import { WhatsAppSettings } from '~/components/Account/WhatsAppSettings';
+import { ShareOnboardingMessage } from '~/components/Account/ShareOnboardingMessage';
+import Link from 'next/link';
 import MainLayout from '~/components/Layout/MainLayout';
 import { EntityAvatar } from '~/components/ui/avatar';
 import { Button } from '~/components/ui/button';
@@ -36,6 +37,7 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
   const { t } = useTranslation();
   const router = useRouter();
   const userQuery = api.user.me.useQuery();
+  const pixKeysQuery = api.pix.getUserPixKeys.useQuery();
   const downloadQuery = api.user.downloadData.useMutation();
   const updateDetailsMutation = api.user.updateUserDetail.useMutation();
 
@@ -48,7 +50,7 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'splitpro_data.json';
+    link.download = 'pixme_data.json';
     link.click();
     URL.revokeObjectURL(url);
     setDownloading(false);
@@ -75,7 +77,7 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
 
   const onSignOut = useCallback(async () => {
     await signOut({ redirect: false });
-    void router.push('/auth/signin', '/auth/signin', { locale: 'default' });
+    void router.push('/auth/signin', '/auth/signin', { locale: 'pt' });
   }, [router]);
 
   const isCloud = env.NEXT_PUBLIC_IS_CLOUD_DEPLOYMENT;
@@ -103,12 +105,6 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
           )}
         </div>
         <div className="mt-8 flex flex-col gap-4">
-          <LanguagePicker>
-            <AccountButton>
-              <Languages className="size-5 text-green-500" />
-              {t('account.change_language')}
-            </AccountButton>
-          </LanguagePicker>
 
           {isCloud && (
             <AccountButton href="https://twitter.com/KM_Koushik_">
@@ -131,6 +127,18 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
 
           <SubscribeNotification />
 
+          <WhatsAppSettings />
+
+          <ShareOnboardingMessage />
+
+          {pixKeysQuery.data && pixKeysQuery.data.length === 0 ? (
+            <Link href="/onboarding">
+              <AccountButton>
+                <span className="font-medium">Configurar recebimentos (onboarding)</span>
+              </AccountButton>
+            </Link>
+          ) : null}
+
           <AccountButton href="https://www.producthunt.com/products/splitpro/reviews/new">
             <Star className="size-5 text-yellow-400" />
             {t('account.write_review')}
@@ -145,7 +153,7 @@ const AccountPage: NextPageWithUser<{ feedBackPossible: boolean }> = ({
 
           <AccountButton onClick={downloadData} disabled={downloading} loading={downloading}>
             <FileDown className="size-5 text-teal-500" />
-            {t('account.download_splitpro_data')}
+            {t('account.download_pixme_data')}
           </AccountButton>
 
           <AccountButton href="/import-splitwise">

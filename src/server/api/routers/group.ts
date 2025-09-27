@@ -6,23 +6,39 @@ import { simplifyDebts } from '~/lib/simplify';
 import { createTRPCRouter, groupProcedure, protectedProcedure } from '~/server/api/trpc';
 
 import { recalculateGroupBalances } from '../services/splitService';
+import { BillingService } from '~/server/services/billingService';
+import { LimitsService } from '~/server/services/limitsService';
 
 export const groupRouter = createTRPCRouter({
   create: protectedProcedure
     .input(z.object({ name: z.string().min(1), currency: z.string().optional() }))
     .mutation(async ({ ctx, input }) => {
+      // Check if user can create more groups
+      const limitCheck = await LimitsService.canCreateGroup(ctx.session.user.id);
+      if (!limitCheck.allowed) {
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: limitCheck.message ?? 'Limite de grupos atingido',
+        });
+      }
       const group = await ctx.db.group.create({
         data: {
           name: input.name,
           publicId: nanoid(),
           userId: ctx.session.user.id,
-          defaultCurrency: input.currency ?? 'USD',
+          defaultCurrency: 'BRL',
           groupUsers: {
             create: {
               userId: ctx.session.user.id,
             },
           },
         },
+      });
+
+      // Track billing event for future usage-based billing
+      await BillingService.trackEvent(ctx.session.user.id, 'group_created', {
+        groupId: group.id,
+        currency: group.defaultCurrency,
       });
 
       return group;
@@ -167,7 +183,31 @@ export const groupRouter = createTRPCRouter({
           userId,
         })),
       });
-
+      // Track billing events (audit/usage)
+      const { BillingService } = await import('~/server/services/billingService');
+      for (const uid of input.userIds) {
+        await BillingService.trackEvent(ctx.session.user.id, 'group_member_added', { groupId: input.groupId, memberId: uid });
+      }
+      // WhatsApp notify (opt-in only)
+      try {
+        const { whatsAppService } = await import('~/server/services/whatsAppService');
+        const { env } = await import('~/env');
+        if (env.WHATSAPP_ENABLED) {
+          const waMembers = await ctx.db.userWhatsApp.findMany({
+            where: { userId: { in: input.userIds }, optIn: true },
+          });
+          const group = await ctx.db.group.findUnique({ where: { id: input.groupId }, select: { name: true } });
+          const appUrl = env.NEXTAUTH_URL || '';
+          for (const w of waMembers) {
+            await whatsAppService.sendMessage(
+              w.phoneNumber,
+              `👋 Você foi adicionado ao grupo *${group?.name ?? ''}* no PIXME.\n\nAbra o app: ${appUrl.replace(/\/$/, '')}/groups/${input.groupId}`,
+            );
+          }
+        }
+      } catch (e) {
+        console.error('Falha ao notificar membros adicionados:', e);
+      }
       return groupUsers;
     }),
 

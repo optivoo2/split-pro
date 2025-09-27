@@ -6,7 +6,7 @@ export const customServerSideTranslations = async (
   locale: string | undefined,
   namespaces: string[],
 ): Promise<SSRConfig> => {
-  locale ??= 'en';
+  locale ??= 'pt';
   return await serverSideTranslations(locale, namespaces, i18nConfig);
 };
 

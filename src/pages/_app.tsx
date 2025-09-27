@@ -102,6 +102,7 @@ const Auth: React.FC<{ Page: NextPageWithUser; pageProps: any }> = ({ Page, page
   const { setWebPushPublicKey } = useAppStore((s) => s.actions);
 
   const { data: webPushPublicKey } = api.user.getWebPushPublicKey.useQuery();
+  const needsOnboardingQuery = api.user.needsOnboarding.useQuery(undefined, { enabled: 'authenticated' === status });
 
   useEffect(() => {
     setTimeout(() => {
@@ -121,7 +122,7 @@ const Auth: React.FC<{ Page: NextPageWithUser; pageProps: any }> = ({ Page, page
 
       if (!data.user.preferredLanguage) {
         // If user has no preferred language, set it to the current locale
-        const currentLocale = router.locale ?? 'en';
+        const currentLocale = router.locale ?? 'pt';
 
         data.user.preferredLanguage = currentLocale;
         updateUser
@@ -137,17 +138,29 @@ const Auth: React.FC<{ Page: NextPageWithUser; pageProps: any }> = ({ Page, page
             }),
           )
           .catch(console.error);
-      } else if (data.user.preferredLanguage && data.user.preferredLanguage !== router.locale) {
-        // Set user's preferred language by changing the locale
-        router
-          .push(router.asPath, router.asPath, {
-            locale: data.user.preferredLanguage,
-            scroll: false,
+      } else if (data.user.preferredLanguage && data.user.preferredLanguage !== 'pt') {
+        // Force users with old language preferences to Portuguese
+        updateUser
+          .mutateAsync({
+            preferredLanguage: 'pt',
           })
+          .then(() =>
+            update({
+              user: {
+                ...data.user,
+                preferredLanguage: 'pt',
+              },
+            }),
+          )
           .catch(console.error);
       }
+
+      // Gate admin onboarding: if not completed, route to onboarding (except when already there)
+      if (needsOnboardingQuery.data && router.pathname !== '/onboarding') {
+        void router.push('/onboarding', '/onboarding', { locale: 'pt' });
+      }
     }
-  }, [status, data?.user, setCurrency, router, updateUser, update]);
+  }, [status, data?.user, setCurrency, router, updateUser, update, needsOnboardingQuery.data]);
 
   if ('loading' === status) {
     return (

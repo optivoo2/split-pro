@@ -1,20 +1,22 @@
 {
   "meta": {
-    "title": "SplitPro: Divide as tuas despesas com os teus amigos gratuitamente",
-    "description": "SplitPro: Divide as tuas despesas com os teus amigos gratuitamente",
-    "application_name": "SplitPro"
+    "title": "PIXME: Divide as tuas despesas com os teus amigos gratuitamente",
+    "description": "PIXME: Divide as tuas despesas com os teus amigos gratuitamente",
+    "application_name": "PIXME"
   },
   "auth": {
     "continue_with": "Continuar com {{provider}}",
-    "email_placeholder": "Inserir email",
+    "email_placeholder": "Digite seu email",
     "send_magic_link": "Enviar link mágico",
-    "sending": "A enviar...",
-    "otp_sent": "Enviámos uma mensagem de email com o OTP. Por favor, verifica a tua caixa de entrada e clica no link no seu interior para te autenticares.",
-    "trouble_logging_in": "Problemas com a autenticação? Contacta-nos"
+    "sending": "Enviando...",
+    "otp_sent": "Enviamos um email com o link mágico. Verifique sua caixa de entrada e clique no link para se autenticar.",
+    "trouble_logging_in": "Problemas com a autenticação? Entre em contato",
+    "beta_invite_only": "🎉 PIXME Beta - Apenas por convite",
+    "beta_description": "Divida despesas com PIX direto entre amigos. Gratuito durante o beta!"
   },
   "navigation": {
-    "app_name": "SplitPro",
-    "balances": "Balancetes",
+    "app_name": "PIXME",
+    "balances": "Saldos",
     "groups": "Grupos",
     "add_expense": "Adicionar Despesa",
     "add": "Adicionar",
@@ -22,9 +24,9 @@
     "account": "Conta"
   },
   "actors": {
-    "you": "Tu",
-    "you_dativus": "Tu",
-    "you_accusativus": "Tu",
+    "you": "Você",
+    "you_dativus": "Você",
+    "you_accusativus": "Você",
     "friends": "Amigos",
     "groups": "Grupos",
     "members": "Membros",
@@ -46,6 +48,10 @@
     "add_expense": "Adicionar despesa",
     "edit_expense": "Editar despesa",
     "settle_up": "Acertar contas"
+  },
+  "common": {
+    "saving": "Salvando...",
+    "cancel": "Cancelar"
   },
   "currency_conversion": {
     "title": "Conversão de moeda",
@@ -100,7 +106,7 @@
     "expense_details": "Detalhes da despesa",
     "select_currency": "Selecionar moeda",
     "outstanding_balances": "Saldos em aberto",
-    "share_text": "Testa o SplitPro. É uma alternativa gratuita ao Splitwise"
+    "share_text": "Testa o PIXME. É uma alternativa gratuita ao Splitwise"
   },
   "errors": {
     "name_required": "O nome é obrigatório",
@@ -128,7 +134,8 @@
     "feedback_required": "Feedback é obrigatório",
     "feedback_min_length": "Feedback deve conter pelo menos 10 caracteres",
     "currency_conversion_error": "Erro ao definir conversão de moeda",
-    "invalid_currency_code": "Código de moeda inválido"
+    "invalid_currency_code": "Código de moeda inválido",
+    "valid_phone": "Informe um WhatsApp válido (ex.: 55DDDXXXXXXXX)"
   },
   "group_details": {
     "title": "Saldos em aberto do grupo",
@@ -137,11 +144,12 @@
       "add_members": "Adicionar membros",
       "add_members_details": {
         "title": "Adicionar membros",
-        "placeholder": "Insira o nome ou email",
-        "warning": "Atenção: Não uses o envio de convite se for um email inválido. Usa a opção de adicionar ao Split Pro em vez disso. A tua conta será bloqueada se esta funcionalidade for mal utilizada.",
-        "note": "Nota: opção de envio de convite está desativa para já devido ao spam",
+        "placeholder": "Insira o nome, email ou WhatsApp (ex.: 55DDDXXXXXXXX)",
+        "warning": "Atenção: convites por e‑mail devem ser usados apenas para endereços válidos. Prefira adicionar por WhatsApp quando possível.",
+        "note": "Convites por e‑mail indisponíveis nesta instância. Use WhatsApp ou compartilhe o link.",
         "send_invite": "Enviar convite para o utilizador",
-        "add_to_split_pro": "Adicionar ao Split Pro"
+        "add_to_split_pro": "Adicionar ao Split Pro",
+        "add_by_whatsapp": "Adicionar por WhatsApp"
       },
       "invite_link": "Partilhar link de convite",
       "copied": "Copiado"
@@ -205,7 +213,7 @@
   },
   "invite_message": {
     "join_to": "Junte-se a",
-    "in_splitpro": "no Splitpro",
+    "in_pixme": "no PIXME",
     "text": "Junte-se ao grupo e poderá adicionar, gerir despesas e acompanhar os seus saldos"
   },
   "expense_details": {
@@ -274,6 +282,61 @@
       "is_settled_up": "está acertado"
     }
   },
+  "pix": {
+    "title": "Pagamento PIX",
+    "disclaimer_title": "⚠️ Importante - Leia com atenção!",
+    "disclaimer_text": "O PIXME NÃO processa pagamentos!",
+    "disclaimer_points": {
+      "direct": "O dinheiro vai DIRETO para o destinatário",
+      "no_receive": "Nós NÃO recebemos seu dinheiro",
+      "no_hold": "Nós NÃO retemos valores",
+      "only_track": "Apenas registramos que o pagamento foi feito"
+    },
+    "disclaimer_note": "Você está pagando diretamente via PIX do seu banco. O PIXME apenas facilita o processo e atualiza os saldos do grupo.",
+    "understand_checkbox": "Entendo que o pagamento vai direto para {{name}} e o PIXME não recebe meu dinheiro",
+    "scan_qr": "Escaneie o QR Code no seu app bancário:",
+    "copy_key": "Ou copie a chave PIX:",
+    "key_copied": "Chave PIX copiada!",
+    "open_link": "Abrir link de pagamento",
+    "amount_to_pay": "Valor a pagar:",
+    "already_paid": "Já paguei",
+    "registering": "Registrando...",
+    "payment_registered": "Pagamento registrado! Aguardando confirmação.",
+    "after_payment_note": "Após pagar, clique em 'Já paguei' para registrar o pagamento",
+    "setup_pix_key": "Configurar chave PIX",
+    "add_pix_key": "Adicionar chave PIX",
+    "pix_key_type": {
+      "CPF": "CPF",
+      "EMAIL": "Email",
+      "PHONE": "Telefone",
+      "RANDOM": "Chave Aleatória"
+    },
+    "pix_key_placeholder": "Digite sua chave PIX",
+    "pix_key_added": "Chave PIX adicionada com sucesso",
+    "generate_payment": "Gerar pagamento PIX",
+    "payment_direct_notice": "Pagamento vai direto para {{name}}"
+  },
+  "whatsapp": {
+    "settings_title": "Configurações WhatsApp",
+    "phone_number": "Número de telefone",
+    "phone_format_hint": "Formato: 5511999999999 (código do país + DDD + número)",
+    "phone_required": "Número de telefone é obrigatório",
+    "invalid_phone_format": "Formato inválido. Use: 5511999999999",
+    "current_number": "Número atual",
+    "active": "Ativo",
+    "inactive": "Inativo",
+    "edit_number": "Editar número",
+    "test_connection": "Testar conexão",
+    "opt_out": "Desativar",
+    "opt_in": "Ativar",
+    "settings_updated": "Configurações atualizadas",
+    "update_error": "Erro ao atualizar configurações",
+    "test_message_sent": "Mensagem de teste enviada",
+    "test_error": "Erro ao enviar mensagem de teste",
+    "opted_out": "WhatsApp desativado",
+    "opt_out_error": "Erro ao desativar WhatsApp",
+    "privacy_disclaimer": "Usamos WhatsApp apenas para notificações sobre despesas. Seu número não será compartilhado."
+  },
   "account": {
     "title": "Conta",
     "change_language": "Alterar idioma",
@@ -294,7 +357,7 @@
     "download_app": "Descarregar app",
     "download_app_details": {
       "title": "Descarregar app",
-      "download_as_pwa": "Poderás descarregar o SplitPro como PWA",
+      "download_as_pwa": "Poderás descarregar o PIXME como PWA",
       "using_ios": "Se estás a usar iOS, vê isto",
       "using_android": "Se estás a usar  Android, vê isto",
       "video": "vídeo"
@@ -310,7 +373,7 @@
         "import_success": "Importar com sucesso"
       }
     },
-    "download_splitpro_data": "Descarregar dados do SplitPro",
+    "download_pixme_data": "Descarregar dados do PIXME",
     "submit_feedback": "Submeter feedback",
     "submit_feedback_details": {
       "title": "Submeter feedback",

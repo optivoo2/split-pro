@@ -15,7 +15,7 @@ import { type NextPageWithUser } from '~/types';
 import { api } from '~/utils/api';
 import { customServerSideTranslations } from '~/utils/i18n/server';
 
-const ExpensesPage: NextPageWithUser<{ storagePublicUrl?: string }> = ({
+const ExpensesPage: NextPageWithUser<{ storagePublicUrl?: string | null }> = ({
   user,
   storagePublicUrl,
 }) => {
@@ -74,7 +74,7 @@ ExpensesPage.auth = true;
 
 export const getServerSideProps: GetServerSideProps = async (context) => ({
   props: {
-    storagePublicUrl: env.R2_PUBLIC_URL,
+    storagePublicUrl: env.R2_PUBLIC_URL || null,
     ...(await customServerSideTranslations(context.locale, ['common'])),
   },
 });

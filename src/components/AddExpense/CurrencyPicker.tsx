@@ -1,23 +1,16 @@
 import { memo, useCallback, useMemo } from 'react';
 
-import {
-  CURRENCIES,
-  type CurrencyCode,
-  FRANKFURTER_CURRENCIES,
-  parseCurrencyCode,
-} from '~/lib/currency';
+import { type CurrencyCode, parseCurrencyCode } from '~/lib/currency';
 
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { GeneralPicker } from '../GeneralPicker';
 import { Button } from '../ui/button';
 
-const FRANKFURTER_FILTERED_CURRENCIES = Object.fromEntries(
-  Object.entries(CURRENCIES).filter(([code]) => FRANKFURTER_CURRENCIES.includes(code)),
-);
+const BRL_ONLY = [{ code: 'BRL' as CurrencyCode }];
 
 function CurrencyPickerInner({
   className,
-  currentCurrency = 'USD',
+  currentCurrency = 'BRL',
   onCurrencyPick,
   showOnlyFrankfurter = false,
 }: {
@@ -71,7 +64,7 @@ function CurrencyPickerInner({
       placeholderText={t('placeholder')}
       noOptionsText={t('no_currency_found')}
       onSelect={onSelect}
-      items={Object.values(showOnlyFrankfurter ? FRANKFURTER_FILTERED_CURRENCIES : CURRENCIES)}
+      items={BRL_ONLY}
       extractValue={extractValue}
       extractKey={extractKey}
       selected={selected}

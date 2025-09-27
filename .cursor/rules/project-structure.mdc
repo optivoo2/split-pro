@@ -1,0 +1,45 @@
+---
+alwaysApply: true
+---
+
+# SplitPro Project Structure Guide
+
+SplitPro is an open-source expense splitting application built with Next.js, tRPC, Prisma, and PostgreSQL.
+
+## Core Architecture
+
+- **Frontend**: Next.js 15 with React 19, TypeScript, Tailwind CSS, and ShadcnUI
+- **Backend**: tRPC for type-safe APIs, NextAuth.js for authentication
+- **Database**: PostgreSQL with Prisma ORM
+- **State Management**: Zustand for client state
+- **Styling**: Tailwind CSS with ShadcnUI components
+- **Internationalization**: next-i18next for multi-language support
+
+## Key Directories
+
+- [src/pages/](mdc:src/pages/) - Next.js pages and API routes
+- [src/components/](mdc:src/components/) - Reusable React components
+- [src/server/](mdc:src/server/) - Backend logic, tRPC routers, and database operations
+- [src/lib/](mdc:src/lib/) - Utility functions and shared logic
+- [src/hooks/](mdc:src/hooks/) - Custom React hooks
+- [src/store/](mdc:src/store/) - Zustand state management
+- [src/types/](mdc:src/types/) - TypeScript type definitions
+- [prisma/](mdc:prisma/) - Database schema and migrations
+- [docker/](mdc:docker/) - Docker configuration for deployment
+
+## Main Entry Points
+
+- [src/pages/_app.tsx](mdc:src/pages/_app.tsx) - Next.js app wrapper with providers
+- [src/pages/index.tsx](mdc:src/pages/index.tsx) - Home page
+- [src/server/api/root.ts](mdc:src/server/api/root.ts) - tRPC router configuration
+- [src/env.ts](mdc:src/env.ts) - Environment variable validation
+
+## Key Features
+
+- Expense tracking and splitting
+- Group management
+- Multi-currency support
+- PWA capabilities
+- Push notifications
+- Data import/export
+- Authentication with multiple providers

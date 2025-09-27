@@ -70,7 +70,7 @@ const BalancePage: NextPageWithUser<{
     if (navigator.share) {
       navigator
         .share({
-          title: `${t('invite_message.join_to')} ${groupDetailQuery.data.name} ${t('invite_message.in_splitpro')}`,
+          title: `${t('invite_message.join_to')} ${groupDetailQuery.data.name} ${t('invite_message.in_pixme')}`,
           text: t('invite_message.text'),
           url: inviteLink,
         })
@@ -447,6 +447,12 @@ const BalancePage: NextPageWithUser<{
                   <UserPlus className="size-4 text-gray-400" /> {t('group_details.add_members')}
                 </Button>
               </AddMembers>
+
+              <Link href={`/groups/${groupId}/recurring`}>
+                <Button size="sm" responsiveIcon variant="secondary" disabled={isArchived}>
+                  <BarChartHorizontal className="size-4 text-gray-400" /> Recorrentes
+                </Button>
+              </Link>
 
               <Button
                 size="sm"

@@ -1,5 +1,6 @@
 import { type User } from 'next-auth';
 import nodemailer, { type Transporter } from 'nodemailer';
+import { Resend } from 'resend';
 
 import { env } from '~/env';
 
@@ -7,6 +8,7 @@ import { sendToDiscord } from './service-notification';
 
 // oxlint-disable-next-line init-declarations
 let transporter: Transporter;
+let resendClient: Resend | null = null;
 
 const getTransporter = () => {
   if (transporter) {
@@ -39,7 +41,15 @@ const getTransporter = () => {
   return transporter;
 };
 
-export async function sendSignUpEmail(email: string, url: string, token: string) {
+const getResend = () => {
+  if (resendClient) return resendClient;
+  const apiKey = env.RESEND_API_KEY || env.EMAIL_SERVER_PASSWORD; // fallback to SMTP key if provided
+  if (!apiKey) return null;
+  resendClient = new Resend(apiKey);
+  return resendClient;
+};
+
+export async function sendSignUpEmail(email: string, url: string, token?: string) {
   const { host } = new URL(url);
 
   console.log(env.NODE_ENV);
@@ -50,9 +60,29 @@ export async function sendSignUpEmail(email: string, url: string, token: string)
   }
 
   const subject = 'Sign in to SplitPro';
-  const text = `Hey,\n\nYou can sign in to SplitPro by clicking the below URL:\n${url}\n\nYou can also use this OTP: ${token}\n\nThanks,\nSplitPro Team`;
-  const html = `<p>Hey,</p> <p>You can sign in to SplitPro by clicking the below URL:</p><p><a href="${url}">Sign in to ${host}</a></p><p>You can also use this OTP: <b>${token}</b></p><br /><br /><p>Thanks,</p><br/>SplitPro Team</p>`;
+  const text = `Hey,\n\nYou can sign in to SplitPro by clicking the link below:\n${url}\n\nIf you didn't request this, you can ignore this email.\n\nThanks,\nSplitPro Team`;
+  const html = `<p>Hey,</p><p>You can sign in to SplitPro by clicking the link below:</p><p><a href="${url}">Sign in to ${host}</a></p><p>If you didn't request this, you can ignore this email.</p><br/><p>Thanks,<br/>SplitPro Team</p>`;
 
+  // Prefer Resend HTTP API when available
+  const resend = getResend();
+  if (resend) {
+    try {
+      console.log('Sending via Resend HTTP API');
+      await resend.emails.send({
+        from: env.FROM_EMAIL ?? 'noreply@optivoo.com',
+        to: email,
+        subject,
+        text,
+        html,
+      });
+      console.log('Email sent (Resend API)');
+      return true;
+    } catch (error) {
+      console.log('Resend API send failed, will try SMTP fallback', error);
+    }
+  }
+
+  console.log('Sending via SMTP fallback');
   return await sendMail(email, subject, text, html);
 }
 

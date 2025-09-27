@@ -1,0 +1,61 @@
+
+> split@0.1.0 dev /root/split-pro
+> next dev --turbopack
+
+   ▲ Next.js 15.4.7 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://91.98.116.150:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ○ Compiling instrumentation Node.js ...
+ ✓ Compiled instrumentation Node.js in 1038ms
+ ✓ Compiled instrumentation Edge in 30ms
+ ✓ Compiled middleware in 216ms
+Registering instrumentation
+Validating auth env
+ ✓ Ready in 3.6s
+ ⚠ Cross origin request detected from 91.98.116.150 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /onboarding ...
+ ✓ Compiled /onboarding in 3.7s
+ GET / 308 in 1503ms
+ GET /onboarding 200 in 5841ms
+ ✓ Compiled /api/auth/[...nextauth] in 274ms
+ GET /api/auth/providers 200 in 108ms
+ GET /auth/signin 200 in 5938ms
+ GET /api/auth/session 304 in 123ms
+ GET /api/auth/session 304 in 25ms
+ ✓ Compiled /api/trpc/[trpc] in 430ms
+[2025-09-26T23:02:41.218Z] INFO: tRPC query started {"requestId":"vKj_cDX-zn","userId":8,"action":"query:user.needsOnboarding","metadata":{"path":"user.needsOnboarding","type":"query"}}
+[2025-09-26T23:02:41.226Z] INFO: tRPC query completed {"requestId":"vKj_cDX-zn","userId":8,"action":"query:user.needsOnboarding","metadata":{"path":"user.needsOnboarding","type":"query","duration":8,"success":true}}
+[2025-09-26T23:02:41.232Z] INFO: tRPC query started {"requestId":"lDLiTQG9i9","userId":8,"action":"query:user.getWebPushPublicKey","metadata":{"path":"user.getWebPushPublicKey","type":"query"}}
+[2025-09-26T23:02:41.232Z] INFO: tRPC query completed {"requestId":"lDLiTQG9i9","userId":8,"action":"query:user.getWebPushPublicKey","metadata":{"path":"user.getWebPushPublicKey","type":"query","duration":0,"success":true}}
+ GET /api/trpc/user.needsOnboarding?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%7D%7D%7D 200 in 226ms
+ GET /api/trpc/user.getWebPushPublicKey?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%7D%7D%7D 200 in 225ms
+ GET /api/auth/providers 200 in 15ms
+ GET /auth/signin 307 in 295ms
+ ○ Compiling /balances ...
+ ✓ Compiled /balances in 607ms
+ GET /balances 200 in 907ms
+ GET /api/auth/session 304 in 19ms
+[2025-09-26T23:05:56.915Z] INFO: tRPC query started {"requestId":"q_kKbEN-j8","userId":8,"action":"query:user.getWebPushPublicKey","metadata":{"path":"user.getWebPushPublicKey","type":"query"}}
+[2025-09-26T23:05:56.915Z] INFO: tRPC query completed {"requestId":"q_kKbEN-j8","userId":8,"action":"query:user.getWebPushPublicKey","metadata":{"path":"user.getWebPushPublicKey","type":"query","duration":0,"success":true}}
+ GET /api/trpc/user.getWebPushPublicKey?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%7D%7D%7D 200 in 33ms
+[2025-09-26T23:05:56.948Z] INFO: tRPC query started {"requestId":"ogLmD4NoNJ","userId":8,"action":"query:expense.getBalances","metadata":{"path":"expense.getBalances","type":"query"}}
+[2025-09-26T23:05:56.949Z] INFO: tRPC query started {"requestId":"ogLmD4NoNJ","userId":8,"action":"query:user.needsOnboarding","metadata":{"path":"user.needsOnboarding","type":"query"}}
+[2025-09-26T23:05:56.956Z] INFO: tRPC query completed {"requestId":"ogLmD4NoNJ","userId":8,"action":"query:expense.getBalances","metadata":{"path":"expense.getBalances","type":"query","duration":8,"success":true}}
+[2025-09-26T23:05:56.960Z] INFO: tRPC query completed {"requestId":"ogLmD4NoNJ","userId":8,"action":"query:user.needsOnboarding","metadata":{"path":"user.needsOnboarding","type":"query","duration":11,"success":true}}
+ GET /api/trpc/expense.getBalances,user.needsOnboarding?batch=1&input=%7B%220%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%7D%7D%2C%221%22%3A%7B%22json%22%3Anull%2C%22meta%22%3A%7B%22values%22%3A%5B%22undefined%22%5D%7D%7D%7D 200 in 29ms
+ GET /_next/data/development/pt/onboarding.json 200 in 274ms
+ GET /api/auth/providers 200 in 13ms
+ GET /auth/signin?force=true 200 in 315ms
+ GET /api/auth/session 200 in 22ms
+ GET /api/auth/providers 304 in 13ms
+ GET /api/auth/csrf 304 in 15ms
+development
+Sign in link :  adesouza0021@gmail.com http://91.98.116.150:3000/api/auth/callback/email?callbackUrl=http%3A%2F%2F91.98.116.150%3A3000&token=s4bus&email=adesouza0021%40gmail.com s4bus
+ POST /api/auth/signin/email 200 in 27ms
+ GET /api/auth/session 304 in 13ms
+ ELIFECYCLE  Command failed.
+[?25h

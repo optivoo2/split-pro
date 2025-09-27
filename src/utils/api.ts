@@ -7,7 +7,9 @@
 import { httpBatchLink, loggerLink } from '@trpc/client';
 import { createTRPCNext } from '@trpc/next';
 import { type inferRouterInputs, type inferRouterOutputs } from '@trpc/server';
-import superjson from 'superjson';
+// Use require form to avoid ESM parsing issues in Jest
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const superjson = require('superjson');
 
 import { type AppRouter } from '~/server/api/root';
 

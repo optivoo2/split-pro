@@ -1,0 +1,77 @@
+---
+globs: src/server/**/*,src/pages/api/**/*
+---
+
+# API and tRPC Development Rules
+
+## tRPC Configuration
+
+This project uses tRPC for type-safe API development. Follow these patterns:
+
+### Router Structure
+- Main router in [src/server/api/root.ts](mdc:src/server/api/root.ts)
+- Sub-routers in [src/server/api/routers/](mdc:src/server/api/routers/)
+- tRPC configuration in [src/server/api/trpc.ts](mdc:src/server/api/trpc.ts)
+- Use proper middleware for authentication and validation
+
+### Procedure Types
+- Use `query` for read operations (GET)
+- Use `mutation` for write operations (POST, PUT, DELETE)
+- Use `subscription` for real-time updates (WebSocket)
+- Implement proper input validation with Zod schemas
+
+### Error Handling
+- Use tRPC's built-in error handling
+- Create custom error types for business logic
+- Implement proper HTTP status codes
+- Use proper error messages for client consumption
+- Log errors appropriately for debugging
+
+### Authentication & Authorization
+- Use tRPC middleware for auth checks
+- Implement proper session validation
+- Use NextAuth.js integration
+- Protect sensitive operations
+- Implement proper role-based access control
+
+### Data Validation
+- Use Zod schemas for input validation
+- Validate all inputs before processing
+- Use proper TypeScript types for responses
+- Implement proper sanitization
+- Use tRPC's built-in validation
+
+### Performance Optimization
+- Implement proper caching strategies
+- Use database indexes for queries
+- Implement proper pagination
+- Use connection pooling
+- Monitor and optimize slow queries
+
+### Client Integration
+- Use tRPC React Query hooks
+- Implement proper loading states
+- Use optimistic updates where appropriate
+- Handle errors gracefully
+- Implement proper retry logic
+
+### Security Best Practices
+- Validate all inputs server-side
+- Use proper authentication middleware
+- Implement rate limiting where needed
+- Sanitize user inputs
+- Use proper CORS configuration
+
+### Testing
+- Write unit tests for procedures
+- Test authentication and authorization
+- Test error handling scenarios
+- Use proper mocking for external dependencies
+- Test edge cases and validation
+
+### Common Patterns
+- Use transactions for multi-step operations
+- Implement proper logging and monitoring
+- Use proper TypeScript generics
+- Implement proper error recovery
+- Use proper async/await patterns

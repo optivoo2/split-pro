@@ -1,7 +1,7 @@
 import { isSameDay } from 'date-fns';
 import { type User as NextUser } from 'next-auth';
 
-import { toUIString } from '~/utils/numbers';
+import { formatCurrency, toUIString } from '~/utils/numbers';
 
 import type { inferRouterOutputs } from '@trpc/server';
 import { PencilIcon } from 'lucide-react';
@@ -23,7 +23,7 @@ type ExpenseDetailsOutput = NonNullable<inferRouterOutputs<ExpenseRouter>['getEx
 interface ExpenseDetailsProps {
   user: NextUser;
   expense: ExpenseDetailsOutput;
-  storagePublicUrl?: string;
+  storagePublicUrl?: string | null;
 }
 
 const ExpenseDetails: React.FC<ExpenseDetailsProps> = ({ user, expense, storagePublicUrl }) => {
@@ -38,9 +38,7 @@ const ExpenseDetails: React.FC<ExpenseDetailsProps> = ({ user, expense, storageP
           </div>
           <div className="flex flex-col gap-2">
             <p className="">{expense.name}</p>
-            <p className="text-2xl font-semibold">
-              {expense.currency} {toUIString(expense.amount)}
-            </p>
+            <p className="text-2xl font-semibold">{formatCurrency(expense.amount, expense.currency as any)}</p>
             {!isSameDay(expense.expenseDate, expense.createdAt) ? (
               <p className="text-sm text-gray-500">
                 {toUIDate(expense.expenseDate, { year: true })}
@@ -66,8 +64,8 @@ const ExpenseDetails: React.FC<ExpenseDetailsProps> = ({ user, expense, storageP
           </div>
         </div>
         <div>
-          {expense.fileKey ? (
-            <Receipt fileKey={expense.fileKey} url={storagePublicUrl ?? ''} />
+          {expense.fileKey && storagePublicUrl ? (
+            <Receipt fileKey={expense.fileKey} url={storagePublicUrl} />
           ) : null}
         </div>
       </div>
@@ -79,7 +77,7 @@ const ExpenseDetails: React.FC<ExpenseDetailsProps> = ({ user, expense, storageP
           {t(
             `ui.expense.${expense.paidByUser.id === user.id ? 'you' : 'user'}.${expense.amount < 0 ? 'received' : 'paid'}`,
           )}{' '}
-          {expense.currency} {toUIString(expense.amount)}
+          {formatCurrency(expense.amount, expense.currency as any)}
         </p>
       </div>
       <div className="mt-4 ml-14 flex flex-col gap-4">
@@ -127,7 +125,7 @@ const ExpenseParticipantEntry: React.FC<{
         {t(
           `ui.expense.${userId === participant.userId ? 'you' : 'user'}.${participant.amount < 0 ? 'received' : 'owe'}`,
         )}{' '}
-        {currency} {toUIString(participant.amount)}
+        {formatCurrency(participant.amount, currency as any)}
       </p>
     </div>
   );

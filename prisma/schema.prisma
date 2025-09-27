@@ -48,8 +48,12 @@ model User {
     email               String?              @unique
     emailVerified       DateTime?
     image               String?
-    currency            String               @default("USD")
+    currency            String               @default("BRL")
     preferredLanguage   String               @default("")
+    plan                String               @default("beta-free")
+    planExpiresAt       DateTime?
+    onboardingCompleted Boolean              @default(false)
+    onboardingAnswers   Json?
     accounts            Account[]
     sessions            Session[]
     groups              Group[]
@@ -64,6 +68,12 @@ model User {
     addedExpenses       Expense[]            @relation("AddedByUser")
     deletedExpenses     Expense[]            @relation("DeletedByUser")
     updatedExpenses     Expense[]            @relation("UpdatedByUser")
+    userPixKeys         UserPixKey[]
+    pixPaymentsSent     PixPayment[]         @relation("PixPayer")
+    pixPaymentsReceived PixPayment[]         @relation("PixReceiver")
+    userWhatsApp        UserWhatsApp?
+    billingEvents       BillingEvent[]
+    recurringExpenses   RecurringExpense[]
 }
 
 model VerificationToken {
@@ -93,7 +103,7 @@ model Group {
     publicId         String         @unique
     name             String
     userId           Int
-    defaultCurrency  String         @default("USD")
+    defaultCurrency  String         @default("BRL")
     createdAt        DateTime       @default(now())
     updatedAt        DateTime       @updatedAt
     archivedAt       DateTime?
@@ -103,6 +113,7 @@ model Group {
     expenses         Expense[]
     groupBalances    GroupBalance[]
     simplifyDebts    Boolean        @default(false)
+    recurringExpenses RecurringExpense[]
 }
 
 model GroupUser {
@@ -118,14 +129,14 @@ model GroupBalance {
     groupId   Int
     currency  String
     userId    Int
-    firendId  Int
+    friendId  Int
     amount    BigInt
     updatedAt DateTime @updatedAt
     group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
     user      User     @relation(name: "GroupUserBalance", fields: [userId], references: [id], onDelete: Cascade)
-    friend    User     @relation(name: "GroupFriendBalance", fields: [firendId], references: [id], onDelete: Cascade)
+    friend    User     @relation(name: "GroupFriendBalance", fields: [friendId], references: [id], onDelete: Cascade)
 
-    @@id([groupId, currency, firendId, userId])
+    @@id([groupId, currency, friendId, userId])
 }
 
 enum SplitType {
@@ -203,4 +214,135 @@ model CurrencyRateCache {
 model PushNotification {
     userId       Int    @id
     subscription String
+}
+
+// PIX Payment Integration Models
+model UserPixKey {
+    id          String   @id @default(cuid())
+    userId      Int
+    pixKey      String
+    pixKeyType  String   // CPF, EMAIL, PHONE, RANDOM
+    isActive    Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    
+    @@unique([userId, pixKey])
+}
+
+model PixPayment {
+    id              String   @id @default(cuid())
+    correlationId   String   @unique
+    payerId         Int
+    receiverId      Int
+    amount          BigInt
+    status          String   // PENDING, CONFIRMED, FAILED, EXPIRED
+    pixKey          String
+    qrCode          String?  @db.Text
+    qrCodeBase64    String?  @db.Text
+    paymentLink     String?
+    mpPaymentId     String?  // Mercado Pago payment ID
+    createdAt       DateTime @default(now())
+    confirmedAt     DateTime?
+    expiresAt       DateTime
+    payer           User     @relation("PixPayer", fields: [payerId], references: [id], onDelete: Cascade)
+    receiver        User     @relation("PixReceiver", fields: [receiverId], references: [id], onDelete: Cascade)
+}
+
+// WhatsApp Integration Models
+model UserWhatsApp {
+    id          String   @id @default(cuid())
+    userId      Int      @unique
+    phoneNumber String   @unique
+    optIn       Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+    user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WhatsAppMessage {
+    id          String   @id @default(cuid())
+    messageId   String   @unique
+    phoneNumber String
+    content     String   @db.Text
+    direction   String   // INBOUND, OUTBOUND
+    status      String?  // SENT, DELIVERED, READ, FAILED
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
+
+model WhatsAppSettings {
+    id           String   @id @default(cuid())
+    instanceName String   @unique
+    status       String   // CONNECTED, DISCONNECTED, CONNECTING
+    qrCode       String?  @db.Text
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+}
+
+/// Recurring expenses (Phase 2)
+enum Frequency {
+  WEEKLY
+  MONTHLY
+}
+
+model RecurringExpense {
+  id          String    @id @default(cuid())
+  userId      Int
+  groupId     Int?
+  name        String
+  amount      BigInt
+  currency    String    @default("BRL")
+  splitType   SplitType
+  paidBy      Int
+  category    String    @default("other")
+  participants Json     // Array of userIds or detailed mapping
+  frequency   Frequency
+  dayOfMonth  Int?
+  dayOfWeek   Int?
+  nextRun     DateTime
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  group       Group?    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, nextRun])
+}
+
+model FailedNotification {
+    id          String   @id @default(cuid())
+    phoneNumber String
+    message     String   @db.Text
+    service     String   // whatsapp, email, etc
+    attempts    Int      @default(1)
+    lastAttempt DateTime @default(now())
+    resolved    Boolean  @default(false)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+}
+
+// Webhook events (WhatsApp/Evolution)
+model WebhookEvent {
+    id        String   @id @default(cuid())
+    event     String
+    details   Json?
+    createdAt DateTime @default(now())
+
+    @@index([event, createdAt])
+}
+
+// Billing and usage tracking for future SaaS features
+model BillingEvent {
+    id          String   @id @default(cuid())
+    userId      Int
+    eventType   String   // group_created, member_added, whatsapp_sent, etc
+    metadata    Json?    // event-specific data
+    quantity    Int      @default(1)
+    createdAt   DateTime @default(now())
+    user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+    @@index([userId, createdAt])
+    @@index([eventType, createdAt])
 }

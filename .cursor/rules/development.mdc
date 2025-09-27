@@ -1,0 +1,114 @@
+---
+description: Development workflow and best practices
+---
+
+# Development Workflow and Best Practices
+
+## Development Environment Setup
+
+### Prerequisites
+- Node.js >= 22.x
+- PostgreSQL database
+- pnpm package manager (recommended)
+- Docker (for containerized development)
+
+### Getting Started
+```bash
+# Install dependencies
+pnpm install
+
+# Start development database
+pnpm dx:up
+
+# Run database migrations
+pnpm db:dev
+
+# Start development server
+pnpm dev
+```
+
+## Code Quality Standards
+
+### Linting and Formatting
+- Use `pnpm lint` for code linting with oxlint
+- Use `pnpm format` for code formatting with Prettier
+- Follow TypeScript strict mode guidelines
+- Use proper import/export patterns
+
+### Git Workflow
+- Use conventional commit messages
+- Create feature branches for new functionality
+- Use pull requests for code review
+- Run tests before committing
+- Use Husky for pre-commit hooks
+
+### Testing Strategy
+- Write unit tests for utility functions
+- Test React components with Jest
+- Test API endpoints with tRPC
+- Use proper mocking for external dependencies
+- Maintain good test coverage
+
+## Performance Guidelines
+
+### Frontend Optimization
+- Use React.memo() for expensive components
+- Implement proper code splitting
+- Optimize images with Next.js Image component
+- Use proper caching strategies
+- Monitor bundle size
+
+### Backend Optimization
+- Use database indexes for queries
+- Implement proper pagination
+- Use connection pooling
+- Monitor query performance
+- Implement proper caching
+
+## Security Best Practices
+
+### Authentication
+- Use NextAuth.js for authentication
+- Implement proper session management
+- Use secure cookies
+- Implement proper logout functionality
+- Support multiple auth providers
+
+### Data Protection
+- Validate all user inputs
+- Use proper SQL injection prevention
+- Implement proper CORS policies
+- Use environment variables for secrets
+- Implement proper error handling
+
+## Deployment Guidelines
+
+### Docker Configuration
+- Use multi-stage builds for optimization
+- Implement proper health checks
+- Use proper environment variable handling
+- Configure proper logging
+- Use proper security practices
+
+### Environment Management
+- Use different configs for dev/staging/prod
+- Implement proper secret management
+- Use proper database migrations
+- Configure proper monitoring
+- Implement proper backup strategies
+
+## Monitoring and Debugging
+
+### Logging
+- Use proper log levels
+- Implement structured logging
+- Use proper error tracking
+- Monitor performance metrics
+- Implement proper alerting
+
+### Debugging
+- Use proper error boundaries
+- Implement proper error reporting
+- Use development tools effectively
+- Monitor application performance
+- Use proper debugging techniques

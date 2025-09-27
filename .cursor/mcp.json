@@ -1,0 +1,145 @@
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "tags": [
+        "context7",
+        "docs",
+        "development",
+        "code"
+      ],
+      "disabled": false
+    },
+    "git": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-git",
+        "--repository",
+        "/home/optivoo/workspace"
+      ],
+      "tags": [
+        "git",
+        "workspace"
+      ],
+      "disabled": false
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/optivoo/workspace"
+      ],
+      "tags": [
+        "files",
+        "workspace"
+      ],
+      "disabled": false
+    },
+    "server-sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "tags": [
+        "thinking"
+      ],
+      "disabled": false
+    },
+    "portainer": {
+      "command": "/usr/local/bin/portainer-mcp",
+      "args": [
+        "-server",
+        "portainer.optivoo.com",
+        "-token",
+        "ptr_FajH48VtfrNK+L3kEGr2pVnDdE3si6HWjDFqL694ct4=",
+        "-tools",
+        "/home/optivoo/workspace/tools.yaml",
+        "-disable-version-check"
+      ],
+      "tags": [
+        "portainer",
+        "docker",
+        "kubernetes",
+        "containers",
+        "devops"
+      ],
+      "disabled": false
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kwp-lab/mcp-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "BSAcjWIWAPbNPTnQsmT8bkn5CJfXeTU"
+      },
+      "tags": [
+        "search",
+        "web",
+        "brave",
+        "internet"
+      ],
+      "disabled": false
+    },
+    "vercel": {
+      "url": "https://mcp.vercel.com",
+      "headers": {}
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--headless",
+        "--no-sandbox"
+      ],
+      "env": {},
+      "tags": [
+        "playwright",
+        "browser",
+        "automation"
+      ],
+      "disabled": false
+    },
+    "brightdata-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@brightdata/mcp"
+      ],
+      "env": {
+        "API_TOKEN": "21a479864eb53fab0c627f6a04845ace0b10f4513f41631028ef21be77ef3966"
+      },
+      "tags": [
+        "brightdata",
+        "proxy",
+        "scraping"
+      ],
+      "disabled": false
+    },
+    "rube": {
+      "url": "https://rube.composio.dev/mcp?agent=cursor",
+      "headers": {}
+    },
+    "stripe": {
+      "url": "https://mcp.stripe.com",
+      "headers": {},
+      "tags": [
+        "stripe",
+        "payments",
+        "hosted",
+        "oauth"
+      ],
+      "disabled": false
+    }
+  }
+}

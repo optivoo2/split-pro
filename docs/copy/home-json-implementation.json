@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "title": "PIXME - Divida contas com amigos usando PIX",
+    "description": "Organize gastos de grupo e pague na hora com PIX. Sem intermediários - o dinheiro vai direto entre vocês.",
+    "application_name": "PIXME"
+  },
+  "nav": {
+    "app_name": "PIXME",
+    "terms": "Termos",
+    "privacy": "Privacidade"
+  },
+  "hero": {
+    "headline": "Acabou a dor de cabeça para dividir contas",
+    "subheadline": "Organize gastos de grupo e pague na hora com PIX. Simples, rápido e sem intermediários.",
+    "trust_line": "Criado pela Optivoo • Seu dinheiro vai direto entre vocês",
+    "cta_primary": "Começar Grátis",
+    "cta_secondary": "Ver Como Funciona"
+  },
+  "problem": {
+    "title": "Chega de:",
+    "pain_points": [
+      "💸 Ficar cobrando quem não pagou",
+      "📱 Calcular na calculadora do celular",
+      "💰 Adiantar dinheiro e não receber de volta", 
+      "📄 Perder recibos e comprovantes",
+      "😤 Discussão por causa de dinheiro"
+    ]
+  },
+  "solution": {
+    "title": "Com o PIXME é fácil:",
+    "benefits": [
+      "✅ Adiciona a despesa e divide automaticamente",
+      "✅ Gera PIX na hora - todo mundo paga você",
+      "✅ Notificações no WhatsApp para ninguém esquecer",
+      "✅ Histórico completo de tudo que rolou", 
+      "✅ Sem taxas, sem pegadinhas"
+    ]
+  },
+  "how_it_works": {
+    "title": "Como funciona?",
+    "step1": {
+      "title": "Crie o grupo",
+      "description": "Adicione os amigos da viagem, churrasco ou rolê"
+    },
+    "step2": {
+      "title": "Lance as despesas",
+      "description": "Foto do cupom, valor e pronto - ele divide sozinho"
+    },
+    "step3": {
+      "title": "Receba por PIX", 
+      "description": "Gera QR code automático. Galera paga e você recebe na hora"
+    }
+  },
+  "security": {
+    "title": "É seguro?",
+    "subtitle": "Total transparência - nós não mexemos no seu dinheiro",
+    "guarantees": [
+      "🛡️ **Zero risco**: Não processamos pagamentos",
+      "🔄 **Direto entre vocês**: PIX vai de amigo para amigo",
+      "🏢 **Empresa séria**: Criado pela Optivoo (optivoo.com)",
+      "👁️ **Código aberto**: Pode verificar tudo no GitHub"
+    ]
+  },
+  "features": {
+    "title": "Feito para o Brasil",
+    "feature_list": [
+      {
+        "title": "PIX Automático",
+        "description": "QR codes gerados na hora, sem complicação"
+      },
+      {
+        "title": "WhatsApp Integrado",
+        "description": "Avisos direto no seu WhatsApp preferido"
+      },
+      {
+        "title": "Divisão Inteligente", 
+        "description": "Por igual, porcentagem ou valor - você escolhe"
+      },
+      {
+        "title": "Funciona Offline",
+        "description": "Instala como app e usa sem internet"
+      }
+    ]
+  },
+  "social_proof": {
+    "optivoo_badge": "Desenvolvido pela Optivoo",
+    "optivoo_description": "Empresa brasileira especializada em soluções financeiras inovadoras", 
+    "github_badge": "Código 100% aberto no GitHub",
+    "made_in_brazil": "🇧🇷 Feito no Brasil"
+  },
+  "faq": {
+    "title": "Dúvidas frequentes",
+    "q1": {
+      "question": "Vocês ficam com o meu dinheiro?",
+      "answer": "Jamais! O PIX vai direto da pessoa que deve para você. Nós só organizamos as contas."
+    },
+    "q2": {
+      "question": "Tem taxa?", 
+      "answer": "Zero taxas. É gratuito para sempre. Ganhamos dinheiro com recursos premium opcionais."
+    },
+    "q3": {
+      "question": "E se eu não confiar?",
+      "answer": "Nosso código é público no GitHub. Qualquer programador pode verificar que não mexemos em dinheiro."
+    },
+    "q4": {
+      "question": "Funciona com qualquer banco?",
+      "answer": "Sim! Funciona com PIX de qualquer banco, fintech ou carteira digital."
+    }
+  },
+  "cta_final": {
+    "title": "Teste grátis agora",
+    "subtitle": "Organize sua próxima conta em menos de 2 minutos",
+    "button": "Começar Agora", 
+    "guarantee": "Grátis para sempre • Sem cartão de crédito"
+  },
+  "footer": {
+    "company": "PIXME é um produto da Optivoo",
+    "website": "optivoo.com",
+    "contact": "Dúvidas? Fala com a gente: oi@optivoo.com"
+  }
+}

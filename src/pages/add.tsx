@@ -42,6 +42,10 @@ const AddPage: NextPageWithUser<{
       name: user.name ?? null,
       email: user.email ?? null,
       image: user.image ?? null,
+      plan: 'beta-free',
+      planExpiresAt: null,
+      onboardingCompleted: false,
+      onboardingAnswers: null,
     });
   }, [setCurrentUser, user]);
 

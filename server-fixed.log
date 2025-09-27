@@ -1,0 +1,47 @@
+
+> split@0.1.0 dev /root/split-pro
+> next dev --turbopack
+
+   ▲ Next.js 15.4.7 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://91.98.116.150:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ○ Compiling instrumentation Node.js ...
+ ✓ Compiled instrumentation Node.js in 894ms
+ ✓ Compiled instrumentation Edge in 28ms
+ ✓ Compiled middleware in 234ms
+Registering instrumentation
+Validating auth env
+ ✓ Ready in 3.4s
+ ⚠ Cross origin request detected from 91.98.116.150 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /auth/signin ...
+ ✓ Compiled /auth/signin in 3.3s
+ ✓ Compiled /api/auth/[...nextauth] in 85ms
+ GET /api/auth/providers 200 in 59ms
+ GET /auth/signin 200 in 5826ms
+ GET /api/auth/session 304 in 12ms
+ ✓ Compiled / in 155ms
+ GET / 308 in 408ms
+ POST /api/auth/signin/email 200 in 26ms
+ GET /api/auth/providers 200 in 12ms
+ GET /auth/signin 200 in 310ms
+ GET /api/auth/session 304 in 20ms
+ GET / 308 in 251ms
+[Error: aborted] { code: 'ECONNRESET' }
+ ⨯ uncaughtException: [Error: aborted] { code: 'ECONNRESET' }
+ ⨯ uncaughtException:  [Error: aborted] { code: 'ECONNRESET' }
+ ✓ Compiled /_error in 252ms
+ POST /ws/v1/cluster/apps/new-application 404 in 530ms
+ ⨯ [Error: aborted]
+ POST /ws/v1/cluster/apps/new-application 404 in 320ms
+ GET /api/auth/providers 304 in 16ms
+ GET /api/auth/csrf 304 in 12ms
+development
+Sign in link :  adesouza0021@gmail.com http://91.98.116.150:3000/api/auth/callback/email?callbackUrl=http%3A%2F%2F91.98.116.150%3A3000&token=8eau3&email=adesouza0021%40gmail.com 8eau3
+ POST /api/auth/signin/email 200 in 95ms
+ GET /api/auth/session 304 in 11ms
+ ELIFECYCLE  Command failed.
+[?25h

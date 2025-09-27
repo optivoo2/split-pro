@@ -20,12 +20,13 @@ import { BackgroundGradient } from '~/components/ui/background-gradient';
 import { Button } from '~/components/ui/button';
 import { env } from '~/env';
 
-import { LanguageSelector } from '~/components/LanguageSelector';
 import { customServerSideTranslations } from '~/utils/i18n/server';
+import { useSession, signOut } from 'next-auth/react';
 import { SiGithub } from '@icons-pack/react-simple-icons';
 
 export default function Home() {
   const { t } = useTranslation('home');
+  const { status } = useSession();
 
   const isCloud = env.NEXT_PUBLIC_IS_CLOUD_DEPLOYMENT;
 
@@ -52,20 +53,38 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <p className="text-2xl font-medium">{t('nav.app_name')}</p>
           </div>
-          <div className="flex items-center gap-8">
-            <LanguageSelector />
+          <div className="flex items-center gap-4 lg:gap-8">
+            <Link href="/blog/need-for-splitwise-alternative">{t('nav.why')}</Link>
             <Link href="/terms">{t('nav.terms')}</Link>
             <Link href="/privacy">{t('nav.privacy')}</Link>
+            {status === 'authenticated' ? (
+              <>
+                <Link href="/balances">
+                  <Button className="rounded-full">Ir para o app</Button>
+                </Link>
+                <Button
+                  variant="outline"
+                  className="rounded-full"
+                  onClick={() => signOut({ callbackUrl: '/auth/signin' })}
+                >
+                  Terminar Sessão
+                </Button>
+              </>
+            ) : (
+              <Link href="/auth/signin">
+                <Button className="rounded-full">Entrar</Button>
+              </Link>
+            )}
           </div>
         </nav>
         <div className="mx-auto mt-20 flex w-full items-start justify-center gap-16 px-4 lg:max-w-5xl lg:px-0">
           <div>
             <div className="mb-32 text-center lg:mb-0 lg:h-[70vh] lg:text-left">
-              <h1 className="max-w-3xl text-center text-2xl leading-loose font-semibold text-gray-100 lg:text-left lg:text-5xl lg:leading-16">
+              <h1 className="max-w-3xl text-center text-2xl leading-loose font-semibold text-foreground lg:text-left lg:text-5xl lg:leading-16">
                 {t('hero.title_part1')}{' '}
                 <span className="text-primary font-bold">{t('hero.title_highlight')}</span>.
               </h1>
-              <h2 className="mt-5 text-gray-300 lg:mt-8 lg:text-lg">
+              <h2 className="mt-5 text-muted-foreground lg:mt-8 lg:text-lg">
                 {t('hero.subtitle_part1')}{' '}
                 <a
                   className="text-primary hover:underline"
@@ -78,7 +97,7 @@ export default function Home() {
                 {t('hero.subtitle_part2')}
               </h2>
               <div className="mt-10 flex flex-col gap-6 lg:flex-row">
-                <Link href="/auth/signin" className="mx-auto lg:mx-0">
+                <Link href={status === 'authenticated' ? '/balances' : '/auth/signin'} className="mx-auto lg:mx-0">
                   <Button className="flex w-[200px] items-center gap-2 rounded-full">
                     {t('hero.add_expense_button')} <ArrowRight size={15} />{' '}
                   </Button>
@@ -110,7 +129,7 @@ export default function Home() {
                     <Users className="text-primary size-6" />
                     <p className="text-lg font-medium">{t('features.groups_and_friends.title')}</p>
                   </div>
-                  <p className="px-4 text-gray-400 lg:px-0">
+                  <p className="px-4 text-muted-foreground lg:px-0">
                     {t('features.groups_and_friends.description')}
                   </p>
                 </div>
@@ -120,7 +139,7 @@ export default function Home() {
                     <Banknote className="text-primary h-6 w-6" />
                     <p className="text-lg font-medium">{t('features.multiple_currencies.title')}</p>
                   </div>
-                  <p className="px-4 text-gray-400 lg:px-0">
+                  <p className="px-4 text-muted-foreground lg:px-0">
                     {t('features.multiple_currencies.description')}
                   </p>
                 </div>
@@ -132,7 +151,7 @@ export default function Home() {
                     <Split className="text-primary h-6 w-6" />
                     <p className="text-lg font-medium">{t('features.unequal_split.title')}</p>
                   </div>
-                  <p className="px-4 text-gray-400 lg:px-0">
+                  <p className="px-4 text-muted-foreground lg:px-0">
                     {t('features.unequal_split.description')}
                   </p>
                 </div>
@@ -142,7 +161,7 @@ export default function Home() {
                     <Globe className="text-primary h-6 w-6" />
                     <p className="text-lg font-medium">{t('features.pwa_support.title')}</p>
                   </div>
-                  <p className="px-4 text-gray-400 lg:px-0">
+                  <p className="px-4 text-muted-foreground lg:px-0">
                     {t('features.pwa_support.description')}
                   </p>
                 </div>
@@ -259,16 +278,14 @@ export default function Home() {
                 </p> */}
               </div>
               <div className="flex justify-center gap-4 lg:justify-start">
-                {isCloud && (
-                  <a
-                    className="text-primary"
-                    href="https://twitter.com/KM_Koushik_"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Twitter
-                  </a>
-                )}
+                <a
+                  className="text-primary"
+                  href="https://twitter.com/KM_Koushik_"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Twitter
+                </a>
                 <a
                   className="text-primary"
                   href="https://github.com/oss-apps/split-pro"

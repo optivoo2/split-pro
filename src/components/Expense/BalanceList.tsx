@@ -36,10 +36,10 @@ export const BalanceList: React.FC<{
     groupBalances
       .filter(({ amount }) => 0 < BigMath.abs(amount))
       .forEach((balance) => {
-        if (!res[balance.userId]!.balances[balance.firendId]) {
-          res[balance.userId]!.balances[balance.firendId] = {};
+        if (!res[balance.userId]!.balances[balance.friendId]) {
+          res[balance.userId]!.balances[balance.friendId] = {};
         }
-        const friendBalance = res[balance.userId]!.balances[balance.firendId]!;
+        const friendBalance = res[balance.userId]!.balances[balance.friendId]!;
         friendBalance[balance.currency] = (friendBalance[balance.currency] ?? 0n) + balance.amount;
 
         res[balance.userId]!.total[balance.currency] =

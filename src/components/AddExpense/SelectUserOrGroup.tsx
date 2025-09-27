@@ -56,6 +56,10 @@ export const SelectUserOrGroup: React.FC<{
         image: null,
         currency: 'USD',
         preferredLanguage: '',
+        plan: 'beta-free',
+        planExpiresAt: null,
+        onboardingCompleted: false,
+        onboardingAnswers: null,
       });
       // add email to split pro
     }

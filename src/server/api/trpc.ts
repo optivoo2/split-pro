@@ -10,11 +10,12 @@
 import { TRPCError, initTRPC } from '@trpc/server';
 import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 import { type Session } from 'next-auth';
-import superjson from 'superjson';
+const superjson = require('superjson');
 import { ZodError, z } from 'zod';
 
 import { getServerAuthSession } from '~/server/auth';
 import { db } from '~/server/db';
+import { generateRequestId, createRequestLogger } from '~/lib/logger';
 
 /**
  * 1. CONTEXT
@@ -38,9 +39,11 @@ interface CreateContextOptions {
  *
  * @see https://create.t3.gg/en/usage/trpc#-serverapitrpcts
  */
-const createInnerTRPCContext = (opts: CreateContextOptions) => ({
+const createInnerTRPCContext = (opts: CreateContextOptions & { requestId?: string; logger?: ReturnType<typeof createRequestLogger> }) => ({
   session: opts.session,
   db,
+  requestId: opts.requestId,
+  logger: opts.logger,
 });
 
 /**
@@ -52,11 +55,19 @@ const createInnerTRPCContext = (opts: CreateContextOptions) => ({
 export const createTRPCContext = async (opts: CreateNextContextOptions) => {
   const { req, res } = opts;
 
+  // Generate request ID for tracing
+  const requestId = generateRequestId();
+
   // Get the session from the server using the getServerSession wrapper function
   const session = await getServerAuthSession({ req, res });
 
+  // Create request logger
+  const logger = createRequestLogger(requestId, session?.user?.id);
+
   return createInnerTRPCContext({
     session,
+    requestId,
+    logger,
   });
 };
 
@@ -96,13 +107,43 @@ const t = initTRPC.context<typeof createTRPCContext>().create({
 export const createTRPCRouter = t.router;
 
 /**
+ * Logging middleware for tRPC procedures
+ */
+const loggingMiddleware = t.middleware(async ({ ctx, path, type, next }) => {
+  const start = Date.now();
+  
+  ctx.logger?.info(`tRPC ${type} started`, {
+    action: `${type}:${path}`,
+    metadata: { path, type }
+  });
+
+  const result = await next();
+
+  const duration = Date.now() - start;
+  
+  if (result.ok) {
+    ctx.logger?.info(`tRPC ${type} completed`, {
+      action: `${type}:${path}`,
+      metadata: { path, type, duration, success: true }
+    });
+  } else {
+    ctx.logger?.error(`tRPC ${type} failed`, result.error, {
+      action: `${type}:${path}`,
+      metadata: { path, type, duration, success: false }
+    });
+  }
+
+  return result;
+});
+
+/**
  * Public (unauthenticated) procedure
  *
  * This is the base piece you use to build new queries and mutations on your tRPC API. It does not
  * guarantee that a user querying is authorized, but you can still access user session data if they
  * are logged in.
  */
-export const publicProcedure = t.procedure;
+export const publicProcedure = t.procedure.use(loggingMiddleware);
 
 /**
  * Protected (authenticated) procedure
@@ -112,18 +153,20 @@ export const publicProcedure = t.procedure;
  *
  * @see https://trpc.io/docs/procedures
  */
-export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
-  if (!ctx.session || !ctx.session.user) {
-    throw new TRPCError({ code: 'UNAUTHORIZED' });
-  }
+export const protectedProcedure = t.procedure
+  .use(loggingMiddleware)
+  .use(({ ctx, next }) => {
+    if (!ctx.session || !ctx.session.user) {
+      throw new TRPCError({ code: 'UNAUTHORIZED' });
+    }
 
-  return next({
-    ctx: {
-      // infers the `session` as non-nullable
-      session: { ...ctx.session, user: ctx.session.user },
-    },
+    return next({
+      ctx: {
+        // infers the `session` as non-nullable
+        session: { ...ctx.session, user: ctx.session.user },
+      },
+    });
   });
-});
 
 export const groupProcedure = protectedProcedure
   .input(z.object({ groupId: z.number() }))

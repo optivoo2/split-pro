@@ -16,7 +16,6 @@ import {
   FormMessage,
 } from '~/components/ui/form';
 import { Input } from '~/components/ui/input';
-import { LanguageSelector } from '~/components/LanguageSelector';
 import { env } from '~/env';
 import { getServerAuthSession } from '~/server/auth';
 import { customServerSideTranslations } from '~/utils/i18n/server';
@@ -56,7 +55,8 @@ const Home: NextPage<{
   feedbackEmail: string;
   providers: ClientSafeProvider[];
   callbackUrl?: string;
-}> = ({ error, providers, feedbackEmail, callbackUrl }) => {
+  inviteOnly: boolean;
+}> = ({ error, providers, feedbackEmail, callbackUrl, inviteOnly }) => {
   const { t } = useTranslation();
   const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [showVerificationStep, setShowVerificationStep] = useState(false);
@@ -82,12 +82,22 @@ const Home: NextPage<{
   }, [error, t]);
 
   const onEmailSubmit = useCallback(async () => {
-    setEmailStatus('sending');
-    const email = emailForm.getValues().email.toLowerCase();
-    setShowVerificationStep(true);
-    await signIn('email', { email, callbackUrl, redirect: false });
-    setEmailStatus('success');
-  }, [emailForm, setShowVerificationStep, callbackUrl]);
+    try {
+      setEmailStatus('sending');
+      const email = emailForm.getValues().email.toLowerCase();
+      const result = await signIn('email', { email, callbackUrl, redirect: false });
+      if (result?.ok) {
+        setShowVerificationStep(true);
+        setEmailStatus('success');
+      } else {
+        setEmailStatus('idle');
+        toast.error(t('errors.signin_error'));
+      }
+    } catch (e) {
+      setEmailStatus('idle');
+      toast.error(t('errors.signin_error'));
+    }
+  }, [emailForm, callbackUrl, t]);
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
@@ -142,17 +152,30 @@ const Home: NextPage<{
       <main className="flex h-full flex-col justify-center lg:justify-normal">
         <div className="flex flex-col items-center lg:mt-20">
           <div className="mb-5 flex items-center gap-4">
-            <p className="text-primary text-3xl">{t('title')}</p>
+            <p className="text-primary text-3xl">{t('meta.application_name')}</p>
           </div>
-          <div className="mb-10 flex items-center gap-4">
-            <LanguageSelector />
+          
+          {/* Beta messaging */}
+          {inviteOnly && (
+            <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 text-center">
+              <p className="text-sm font-medium text-blue-800">
+                {t('auth.beta_invite_only')}
+              </p>
+              <p className="mt-1 text-xs text-blue-600">
+                {t('auth.beta_description')}
+              </p>
+            </div>
+          )}
+          
+          <div className="mb-6 flex items-center gap-4">
           </div>
 
           {providers
             .filter((provider) => 'email' !== provider.id)
             .map((provider) => (
               <Button
-                className="mx-auto flex w-[300px] items-center gap-3 bg-white hover:bg-gray-100 focus:bg-gray-100"
+                className="mx-auto flex w-[300px] items-center gap-3"
+                variant="outline"
                 onClick={handleProviderSignIn(provider.id)}
                 key={provider.id}
               >
@@ -174,7 +197,8 @@ const Home: NextPage<{
                 <form onSubmit={emailForm.handleSubmit(onEmailSubmit)} className="mt-6 space-y-8">
                   <FormField control={emailForm.control} name="email" render={field} />
                   <Button
-                    className="mt-6 w-[300px] bg-white hover:bg-gray-100 focus:bg-gray-100"
+                    className="mt-6 w-[300px]"
+                    variant="outline"
                     type="submit"
                     disabled={'sending' === emailStatus}
                   >
@@ -226,6 +250,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => {
       feedbackEmail: env.FEEDBACK_EMAIL ?? '',
       providers: Object.values(providers ?? {}),
       callbackUrl: callbackUrl && !Array.isArray(callbackUrl) ? callbackUrl : '',
+      inviteOnly: env.INVITE_ONLY ?? false,
     },
   };
 };

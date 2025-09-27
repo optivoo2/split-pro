@@ -8,6 +8,7 @@ import { Export } from '~/components/Friend/Export';
 import { SettleUp } from '~/components/Friend/Settleup';
 import MainLayout from '~/components/Layout/MainLayout';
 import { EntityAvatar } from '~/components/ui/avatar';
+import { PixPaymentButton } from '~/components/Pix/PixPaymentButton';
 import { Button } from '~/components/ui/button';
 import { Separator } from '~/components/ui/separator';
 import { type NextPageWithUser } from '~/types';
@@ -113,6 +114,13 @@ const FriendPage: NextPageWithUser = ({ user }) => {
             </div>
             <div className="mt-6 mb-4 flex justify-center gap-2">
               <SettleUp balances={balances.data} friend={friendQuery.data} />
+              {youOwe && youOwe.length > 0 && (
+                <PixPaymentButton
+                  receiverId={friendQuery.data.id}
+                  amount={youOwe[0]?.amount ? BigInt(Math.abs(Number(youOwe[0].amount))) : 0n}
+                  receiverName={displayName(friendQuery.data) ?? ''}
+                />
+              )}
               <Link href={`/add?friendId=${friendQuery.data.id}`}>
                 <Button size="sm" variant="secondary" responsiveIcon>
                   <PlusIcon className="size-4" /> {t('actions.add_expense')}

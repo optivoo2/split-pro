@@ -58,6 +58,7 @@ export const UploadFile: React.FC = () => {
 
       const response = await fetch(fileUrl, {
         method: 'PUT',
+        headers: { 'Content-Type': file.type },
         body: file,
       });
 

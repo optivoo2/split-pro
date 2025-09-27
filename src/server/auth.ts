@@ -71,6 +71,12 @@ export const authOptions: NextAuthOptions = {
   pages: {
     signIn: '/auth/signin',
   },
+  session: {
+    strategy: 'database',
+    maxAge: 7 * 24 * 60 * 60, // 7 days
+    updateAge: 24 * 60 * 60, // 24 hours
+  },
+  // Let NextAuth manage secure cookie names/options based on environment
   callbacks: {
     session: ({ session, user }) => ({
       ...session,
@@ -173,14 +179,12 @@ function getProviders() {
             pass: env.EMAIL_SERVER_PASSWORD,
           },
         },
+        maxAge: 10 * 60, // 10 minutes
         async sendVerificationRequest({ identifier: email, url, token }) {
           const result = await sendSignUpEmail(email, url, token);
           if (!result) {
             throw new Error('Failed to send email');
           }
-        },
-        generateVerificationToken() {
-          return Math.random().toString(36).substring(2, 7).toLowerCase();
         },
       }),
     );
@@ -192,7 +196,7 @@ function getProviders() {
         clientId: env.AUTHENTIK_ID,
         clientSecret: env.AUTHENTIK_SECRET,
         issuer: env.AUTHENTIK_ISSUER,
-        allowDangerousEmailAccountLinking: true,
+        allowDangerousEmailAccountLinking: false,
       }),
     );
   }

@@ -24,9 +24,18 @@ const AddMembers: React.FC<{
   const [userIds, setUserIds] = useState<Record<number, boolean>>({});
   const [inputValue, setInputValue] = useState('');
 
-  const friendsQuery = api.user.getFriends.useQuery();
+  const [debouncedQ, setDebouncedQ] = useState('');
+  React.useEffect(() => {
+    const h = setTimeout(() => setDebouncedQ(inputValue), 350);
+    return () => clearTimeout(h);
+  }, [inputValue]);
+  const searchContacts = api.user.searchContacts.useQuery(
+    { q: debouncedQ, excludeGroupId: group?.id },
+    { enabled: !!group }
+  );
   const addMembersMutation = api.group.addMembers.useMutation();
   const addFriendMutation = api.user.inviteFriend.useMutation();
+  const addPhoneMutation = api.user.inviteFriendByPhone.useMutation();
 
   const utils = api.useUtils();
 
@@ -42,11 +51,7 @@ const AddMembers: React.FC<{
     {} as Record<string, boolean>,
   );
 
-  const filteredUsers = friendsQuery.data?.filter(
-    (friend) =>
-      !groupUserMap[friend.id] &&
-      (friend.name ?? friend.email)?.toLowerCase().includes(inputValue.toLowerCase()),
-  );
+  const filteredUsers = searchContacts.data?.filter((friend) => !groupUserMap[friend.id]);
 
   function onUserSelect(userId: number) {
     setUserIds((prev) => ({ ...prev, [userId]: !prev[userId] }));
@@ -86,6 +91,11 @@ const AddMembers: React.FC<{
   );
 
   const isEmail = z.string().email().safeParse(inputValue);
+  const phoneDigits = inputValue.replace(/\D/g, '');
+  const isBRPhone =
+    /^55\d{10,11}$/.test(phoneDigits) ||
+    /^\d{11}$/.test(phoneDigits) ||
+    /^\+55\d{10,11}$/.test(inputValue.replace(/\s/g, ''));
 
   function onAddEmailClick(invite = false) {
     if (isEmail.success) {
@@ -97,6 +107,25 @@ const AddMembers: React.FC<{
           },
         },
       );
+    }
+  }
+
+  async function onAddPhoneClick(sendInviteWhatsApp = true) {
+    if (!isBRPhone) return;
+    try {
+      const tokens = inputValue
+        .split(/[\s,]+/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      const created: Record<number, boolean> = { ...userIds };
+      for (const token of tokens) {
+        const user = await addPhoneMutation.mutateAsync({ phone: token, sendInviteWhatsApp });
+        if (user?.id) created[user.id] = true;
+      }
+      onSave(created);
+    } catch (e) {
+      console.error(e);
     }
   }
 
@@ -126,13 +155,11 @@ const AddMembers: React.FC<{
         onChange={(e) => setInputValue(e.target.value)}
       />
       <div>
-        {enableSendingInvites && !env.NEXT_PUBLIC_IS_CLOUD_DEPLOYMENT ? (
-          <div className="mt-1 text-orange-600">
-            {t('group_details.no_members.add_members_details.warning')}
-          </div>
-        ) : (
-          <div>{t('group_details.no_members.add_members_details.note')}</div>
-        )}
+        <div className="mt-1 text-orange-600">
+          {enableSendingInvites && !env.NEXT_PUBLIC_IS_CLOUD_DEPLOYMENT
+            ? t('group_details.no_members.add_members_details.warning')
+            : t('group_details.no_members.add_members_details.note')}
+        </div>
 
         <div className="flex justify-center gap-4">
           {enableSendingInvites && (
@@ -158,6 +185,19 @@ const AddMembers: React.FC<{
             {isEmail.success
               ? t('group_details.no_members.add_members_details.add_to_split_pro')
               : t('errors.valid_email')}
+          </Button>
+        </div>
+        <div className="mt-3 flex justify-center gap-4">
+          <Button
+            className="mt-1 w-full text-green-600"
+            variant="outline"
+            disabled={!isBRPhone}
+            onClick={() => onAddPhoneClick(true)}
+          >
+            <UserPlusIcon className="mr-2 h-4 w-4" />
+            {isBRPhone
+              ? t('group_details.no_members.add_members_details.add_by_whatsapp')
+              : t('errors.valid_phone')}
           </Button>
         </div>
       </div>

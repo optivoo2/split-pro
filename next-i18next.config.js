@@ -1,8 +1,8 @@
 /** @type {import('next-i18next').UserConfig} */
 const config = {
   i18n: {
-    defaultLocale: 'default',
-    locales: ['default', 'en', 'de', 'it', 'pl', 'pt', 'sv', 'es-MX', 'es-AR'],
+    defaultLocale: 'pt',
+    locales: ['pt'],
     localeDetection: false,
   },
   localePath: './public/locales',

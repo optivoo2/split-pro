@@ -88,6 +88,11 @@ export const expenseRouter = createTRPCRouter({
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid split type' });
       }
 
+      // BRL-only enforcement
+      if (input.currency !== 'BRL') {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Only BRL (R$) is supported' });
+      }
+
       if (input.groupId) {
         const group = await db.group.findUnique({
           where: { id: input.groupId },
@@ -113,9 +118,12 @@ export const expenseRouter = createTRPCRouter({
       }
     }),
 
+  // Disabled in BRL-only mode
   addOrEditCurrencyConversion: protectedProcedure
     .input(createCurrencyConversionSchema)
     .mutation(async ({ input, ctx }) => {
+      throw new TRPCError({ code: 'BAD_REQUEST', message: 'Currency conversion is disabled' });
+      /*
       const { amount, rate, from, to, senderId, receiverId, groupId, expenseId } = input;
 
       const amountTo = currencyConversion(amount, rate);
@@ -191,6 +199,7 @@ export const expenseRouter = createTRPCRouter({
           ctx.session.user.id,
         );
       }
+      */
     }),
 
   getExpensesWithFriend: protectedProcedure
@@ -443,16 +452,9 @@ export const expenseRouter = createTRPCRouter({
       await deleteExpense(input.expenseId, ctx.session.user.id);
     }),
 
-  getCurrencyRate: protectedProcedure.input(getCurrencyRateSchema).query(async ({ input }) => {
-    const { from, to, date } = input;
-
-    if (!isCurrencyCode(from) || !isCurrencyCode(to)) {
-      throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid currency code' });
-    }
-
-    const rate = await currencyRateProvider.getCurrencyRate(from, to, date);
-
-    return { rate };
+  getCurrencyRate: protectedProcedure.input(getCurrencyRateSchema).query(async () => {
+    // BRL-only: always 1
+    return { rate: 1 };
   }),
 });
 

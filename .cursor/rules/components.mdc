@@ -1,0 +1,79 @@
+---
+globs: src/components/**/*,*.tsx,*.jsx
+---
+
+# Component and UI Development Rules
+
+## Component Architecture
+
+This project uses React 19 with TypeScript and follows modern component patterns:
+
+### Component Structure
+- Components in [src/components/](mdc:src/components/)
+- Use functional components with hooks
+- Implement proper TypeScript interfaces for props
+- Use default exports for main component files
+- Create index files for clean imports
+
+### UI Library Integration
+- Use ShadcnUI components from [src/components/ui/](mdc:src/components/ui/)
+- Extend ShadcnUI components when needed
+- Follow ShadcnUI patterns for consistency
+- Use Tailwind CSS for styling
+- Implement proper dark/light theme support
+
+### Component Design Patterns
+- Use composition over inheritance
+- Implement proper prop drilling avoidance
+- Use React.memo() for performance optimization
+- Create reusable compound components
+- Implement proper error boundaries
+
+### State Management
+- Use Zustand for global state in [src/store/](mdc:src/store/)
+- Use local state for component-specific data
+- Use tRPC for server state management
+- Implement proper state synchronization
+- Use custom hooks for complex state logic
+
+### Styling Guidelines
+- Use Tailwind CSS utility classes
+- Follow mobile-first responsive design
+- Use CSS variables for theming
+- Implement proper focus states and accessibility
+- Use consistent spacing and typography scales
+
+### Form Handling
+- Use React Hook Form for form management
+- Implement proper validation with Zod schemas
+- Use controlled components for form inputs
+- Implement proper error handling and display
+- Use ShadcnUI form components
+
+### Accessibility
+- Use semantic HTML elements
+- Implement proper ARIA attributes
+- Ensure keyboard navigation support
+- Use proper color contrast ratios
+- Test with screen readers
+
+### Performance Optimization
+- Use React.lazy() for code splitting
+- Implement proper memoization
+- Use useCallback and useMemo judiciously
+- Optimize re-renders with proper dependencies
+- Use React DevTools for profiling
+
+### Testing Considerations
+- Write testable components
+- Use proper prop interfaces
+- Implement proper error handling
+- Use Jest for unit testing
+- Test accessibility with proper tools
+
+### Common Patterns
+- Use compound components for complex UI
+- Implement proper loading and error states
+- Use proper TypeScript generics for reusable components
+- Implement proper event handling
+- Use proper ref forwarding when needed

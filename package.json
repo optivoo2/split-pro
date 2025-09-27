@@ -5,25 +5,36 @@
   "type": "module",
   "scripts": {
     "build": "next build --no-lint",
-    "just-build": "next build --no-lint",
-    "db:push": "prisma db push",
-    "db:studio": "prisma studio",
+    "d": "pnpm dx && pnpm dev",
     "db:dev": "prisma migrate dev",
+    "db:health": "prisma db execute --stdin <<< 'SELECT 1;'",
+    "db:push": "prisma db push",
     "db:seed": "prisma db seed",
-    "prisma:prod": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "deploy:check": "pnpm validate:env && pnpm lint && pnpm test && pnpm build",
     "dev": "next dev --turbopack",
-    "postinstall": "prisma generate",
+    "dx": "pnpm i && pnpm dx:up && pnpm db:dev",
+    "dx:down": "docker compose -f docker/dev/compose.yml down",
+    "dx:up": "docker compose -f docker/dev/compose.yml up -d",
+    "evolution:deploy": "bash scripts/deploy-evolution.sh",
+    "evolution:setup": "node scripts/evolution-setup.mjs",
     "generate": "prisma generate",
+    "postinstall": "prisma generate",
+    "just-build": "next build --no-lint",
     "lint": "oxlint --type-aware",
+    "prepare": "husky",
+    "prisma:prod": "prisma migrate deploy",
+    "recurring:run": "tsx worker/recurring.ts",
+    "reminders:run": "tsx worker/reminders.ts",
+    "smtp:verify": "tsx scripts/verify-smtp.ts",
     "start": "sleep 3 && pnpm prisma:prod && next start",
     "start-with-latest-migrations": "prisma migrate deploy && next start",
-    "d": "pnpm dx && pnpm dev",
-    "dx": "pnpm i && pnpm dx:up && pnpm db:dev",
-    "dx:up": "docker compose -f docker/dev/compose.yml up -d",
-    "dx:down": "docker compose -f docker/dev/compose.yml down",
+    "start:beta": "pnpm prisma:prod && pnpm db:seed && next start",
+    "stripe:finalize": "tsx scripts/stripe-finalize.ts",
     "test": "jest",
+    "test:login:e2e": "tsx scripts/smoke-login.ts",
     "test:watch": "jest --watch",
-    "prepare": "husky"
+    "validate:env": "node scripts/validate-env.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.515.0",
@@ -40,6 +51,7 @@
     "@trpc/next": "^11.2.0",
     "@trpc/react-query": "^11.2.0",
     "@trpc/server": "^11.2.0",
+    "@types/qrcode": "^1.5.5",
     "boring-avatars": "^1.10.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
@@ -56,13 +68,17 @@
     "next-i18next": "^15.4.2",
     "next-themes": "^0.2.1",
     "nodemailer": "^6.9.8",
+    "playwright": "^1.55.1",
+    "qrcode": "^1.5.4",
     "radix-ui": "^1.4.2",
     "react": "19.1.1",
     "react-day-picker": "^9.7.0",
     "react-dom": "19.1.1",
     "react-hook-form": "^7.50.1",
     "react-i18next": "^15.5.3",
+    "resend": "^3.4.0",
     "sonner": "^1.4.0",
+    "stripe": "^16.0.0",
     "superjson": "^2.2.1",
     "vaul": "^1.1.2",
     "web-push": "^3.6.7",
@@ -71,6 +87,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.10",
+    "@types/cookie": "^1.0.0",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.15.21",
     "@types/nodemailer": "^6.4.15",
@@ -91,12 +108,10 @@
     "prisma": "^6.16.2",
     "tailwind-merge": "^2.2.0",
     "tailwindcss": "^4.1.10",
+    "ts-jest": "^29.4.4",
     "ts-node": "^10.9.2",
     "tsx": "^4.7.1",
     "typescript": "~5.7.2"
-  },
-  "ct3aMetadata": {
-    "initVersion": "7.25.2"
   },
   "packageManager": "pnpm@10.11.0",
   "pnpm": {
@@ -111,8 +126,11 @@
       "unrs-resolver"
     ],
     "overrides": {
-      "brace-expansion@>=1.0.0 <=1.1.11": ">=1.1.12",
-      "brace-expansion@>=2.0.0 <=2.0.1": ">=2.0.2"
+      "brace-expansion@>=2.0.0 <=2.0.1": ">=2.0.2",
+      "brace-expansion@>=1.0.0 <=1.1.11": ">=1.1.12"
     }
+  },
+  "ct3aMetadata": {
+    "initVersion": "7.25.2"
   }
 }

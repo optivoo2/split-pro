@@ -1,0 +1,60 @@
+---
+globs: *.ts,*.tsx
+---
+
+# TypeScript and Code Quality Rules
+
+## TypeScript Configuration
+
+This project uses strict TypeScript configuration with:
+- `strict: true` - All strict type checking options enabled
+- `noUncheckedIndexedAccess: true` - Array/object access requires bounds checking
+- `checkJs: true` - Type checking for JavaScript files
+- Path aliases: `~/*` maps to `./src/*`
+
+## Code Quality Standards
+
+### Type Safety
+- Always use explicit types for function parameters and return values
+- Prefer `interface` over `type` for object shapes
+- Use `const assertions` for immutable data
+- Leverage TypeScript's strict null checks
+
+### Error Handling
+- Use proper error types and never use `any`
+- Implement proper error boundaries in React components
+- Use Zod for runtime validation (already configured in [src/env.ts](mdc:src/env.ts))
+
+### Code Organization
+- Use barrel exports (`index.ts`) for clean imports
+- Group related functionality in modules
+- Keep components small and focused (single responsibility)
+- Use custom hooks for complex logic
+
+### Naming Conventions
+- Use PascalCase for components and interfaces
+- Use camelCase for functions, variables, and properties
+- Use UPPER_CASE for constants
+- Use descriptive names that explain intent
+
+### Import/Export Rules
+- Use named exports over default exports for better tree-shaking
+- Group imports: external libraries, internal modules, relative imports
+- Use path aliases (`~/`) for internal imports
+- Avoid circular dependencies
+
+### Performance Considerations
+- Use `React.memo()` for expensive components
+- Implement proper dependency arrays in hooks
+- Use `useCallback` and `useMemo` judiciously
+- Prefer composition over inheritance
+
+## Linting and Formatting
+
+The project uses:
+- **oxlint** for fast linting with TypeScript awareness
+- **Prettier** for code formatting with Tailwind CSS plugin
+- **Husky** for git hooks
+- **lint-staged** for pre-commit checks
+
+Always run `pnpm lint` before committing changes.

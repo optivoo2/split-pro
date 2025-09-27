@@ -1,66 +1,71 @@
 {
   "meta": {
-    "title": "SplitPro: Divide as tuas despesas com os teus amigos gratuitamente",
-    "description": "SplitPro: Divide as tuas despesas com os teus amigos gratuitamente"
+    "title": "PIXME - Divida contas com amigos usando PIX",
+    "description": "Organize gastos de grupo e pague na hora com PIX. Sem intermediários - o dinheiro vai direto entre vocês."
   },
   "nav": {
-    "app_name": "SplitPro",
+    "app_name": "PIXME",
     "terms": "Termos",
-    "privacy": "Privacidade"
+    "privacy": "Privacidade",
+    "why": "Como Funciona"
   },
   "hero": {
-    "title_part1": "Split Expenses with your friends for",
-    "title_highlight": "gratuito",
-    "subtitle_part1": "Um",
-    "subtitle_link": "código aberto",
-    "subtitle_part2": "alternativa ao SplitWise",
-    "add_expense_button": "Adicionar Despesa",
-    "star_github_button": "Star us on github"
+    "title_part1": "Acabou a dor de cabeça para dividir",
+    "title_highlight": "contas",
+    "subtitle_part1": "Organize gastos de grupo e pague na hora com PIX.",
+    "subtitle_link": "Simples, rápido",
+    "subtitle_part2": "e sem intermediários.",
+    "add_expense_button": "Começar Grátis",
+    "star_github_button": "Ver Como Funciona"
   },
   "features": {
-    "title": "Funcionalidades",
+    "title": "Feito para o Brasil",
     "groups_and_friends": {
-      "title": "Grupos e Amigos",
-      "description": "Podes adicionar multiplos grupos e adicionar despesas diretamente. Tudo será consolidado"
+      "title": "PIX Automático",
+      "description": "QR codes gerados na hora para receber pagamentos. Sem complicação, sem taxas."
     },
     "multiple_currencies": {
-      "title": "Multiplas moedas",
-      "description": "Necessitas de adicionar despesas em várias moedas para o mesmo utilizador? Sem problema!"
+      "title": "WhatsApp Integrado",
+      "description": "Avisos direto no seu WhatsApp. Todo mundo fica sabendo quando tem conta para pagar."
     },
     "unequal_split": {
-      "title": "Divisão Costumizada",
-      "description": "Opções de divisão avançadas. Por quotas, percentagem ou montantes exatos."
+      "title": "Divisão Inteligente",
+      "description": "Divide por igual, percentagem ou valor específico. Você escolhe como funciona melhor."
     },
     "pwa_support": {
-      "title": "Suporte a PWA",
-      "description": "Adoras apps móveis? Nós tratámos disso. Instala como PWA e tu nem vais notar a diferença!"
+      "title": "Funciona Offline",
+      "description": "Instala como app no celular e usa sem internet. Tudo fica salvo na nuvem."
     },
     "upload_receipts": {
-      "title": "Carregar recibos",
-      "description": "Anexa os recibos às despesas"
+      "title": "Sem Intermediários",
+      "description": "O dinheiro vai direto entre vocês. Nós não mexemos no seu PIX."
     },
     "open_source": {
-      "title": "Código aberto",
-      "description": "Por uma maior transparência para todos. Fácil de usar como self host"
+      "title": "Código Aberto",
+      "description": "Total transparência. Qualquer programador pode verificar que é seguro."
     },
     "import_splitwise": {
-      "title": "Importar do splitwise",
-      "description": "Não tens de migrar as despesas manualmente. Poderás importar utilizadores e grupos do splitwise"
+      "title": "Grupos Ilimitados",
+      "description": "Crie grupos para viagem, churrasco, república. Organize tudo em um lugar só."
     },
     "push_notifications": {
-      "title": "Notificações Push",
-      "description": "Nunca percas notificações importantes. Sê notificado quando alguém adiciona uma despesa ou paga a sua dívida"
+      "title": "Notificações Inteligentes",
+      "description": "Receba avisos no momento certo. Ninguém mais esquece de pagar."
     },
     "debt_simplification": {
-      "title": "Simplificação de Dívidas",
-      "description": "Simplifica automaticamente as dívidas do grupo para reduzir o número de transações necessárias entre amigos"
+      "title": "Cálculo Automático",
+      "description": "Soma tudo e mostra quem deve para quem. Sem calculadora, sem confusão."
     },
     "i18": {
-      "title": "Internacionalização",
-      "description": "Disponível em múltiplas línguas para tornar a divisão de despesas acessível em todo o mundo"
+      "title": "Feito no Brasil",
+      "description": "Desenvolvido por brasileiros que entendem como dividimos contas aqui."
+    },
+    "currency_conversion": {
+      "title": "Histórico Completo",
+      "description": "Guarda tudo que rolou no grupo. Nunca mais perca o controle das contas."
     }
   },
   "footer": {
-    "built_by": "Construído por"
+    "built_by": "PIXME é um produto da Optivoo"
   }
 }

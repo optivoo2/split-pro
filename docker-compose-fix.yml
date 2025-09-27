@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  evolution-api:
+    image: atendai/evolution-api:v2.2.3
+    container_name: evolution-api
+    restart: always
+    ports:
+      - "8088:8080"
+    environment:
+      # CRITICAL FIX: Update this version number
+      - CONFIG_SESSION_PHONE_VERSION=2.3000.1023204200
+      
+      # Your existing environment variables
+      - SERVER_URL=http://localhost:8088
+      - CORS_ORIGIN=*
+      - CORS_METHODS=POST,GET,PUT,DELETE
+      - CORS_CREDENTIALS=true
+      - LOG_LEVEL=ERROR
+      - LOG_COLOR=true
+      - LOG_BAILEYS=error
+      
+      # Database configuration (adjust as needed)
+      - DATABASE_ENABLED=true
+      - DATABASE_CONNECTION_URI=postgresql://user:password@postgres:5432/evolution
+      - DATABASE_CONNECTION_CLIENT_NAME=evolution_v2
+      
+      # Redis configuration (adjust as needed)
+      - REDIS_ENABLED=true
+      - REDIS_URI=redis://redis:6379
+      - REDIS_PREFIX_KEY=evolution_v2
+      
+      # Authentication
+      - AUTHENTICATION_API_KEY=your-api-key-here
+      
+      # Manager settings
+      - MANAGER_ENABLED=true
+      
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - evolution-network
+
+  postgres:
+    image: postgres:15
+    container_name: evolution-postgres
+    restart: always
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=evolution
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - evolution-network
+
+  redis:
+    image: redis:7
+    container_name: evolution-redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - evolution-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  evolution-network:
+    driver: bridge

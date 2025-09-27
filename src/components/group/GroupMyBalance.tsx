@@ -2,7 +2,8 @@ import { type GroupBalance, type User } from '@prisma/client';
 import React from 'react';
 import { useTranslation } from 'next-i18next';
 
-import { BigMath, toUIString } from '~/utils/numbers';
+import { BigMath, formatCurrency } from '~/utils/numbers';
+import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 
 interface GroupMyBalanceProps {
   userId: number;
@@ -16,6 +17,7 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
   users = [],
 }) => {
   const { t } = useTranslation();
+  const { displayName } = useTranslationWithUtils();
   const userMap = users.reduce(
     (acc, user) => {
       acc[user.id] = user;
@@ -27,8 +29,8 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
   const friendBalances = groupBalances.reduce(
     (acc, balance) => {
       if (balance.userId === userId && 0 < BigMath.abs(balance.amount)) {
-        acc[balance.firendId] ??= {};
-        const friendBalance = acc[balance.firendId]!;
+        acc[balance.friendId] ??= {};
+        const friendBalance = acc[balance.friendId]!;
         friendBalance[balance.currency] = (friendBalance[balance.currency] ?? 0n) + balance.amount;
       }
       return acc;
@@ -57,9 +59,7 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
             {t('actors.you')} {t('ui.expense.you.lent')}
             {youLent.map(([currency, amount], index, arr) => (
               <React.Fragment key={currency}>
-                <div className="flex gap-1 font-semibold">
-                  {currency} {toUIString(amount)}
-                </div>
+                <div className="flex gap-1 font-semibold">{formatCurrency(amount, currency as any)}</div>
                 {index < arr.length - 1 ? <span>+</span> : null}
               </React.Fragment>
             ))}
@@ -71,9 +71,7 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
             {t('actors.you')} {t('ui.expense.you.owe')}
             {youOwe.map(([currency, amount], index, arr) => (
               <React.Fragment key={currency}>
-                <div className="flex gap-1 font-semibold">
-                  {currency} {toUIString(amount)}
-                </div>
+                <div className="flex gap-1 font-semibold">{formatCurrency(amount, currency as any)}</div>
                 {index < arr.length - 1 ? <span>+</span> : null}
               </React.Fragment>
             ))}
@@ -93,9 +91,9 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
                 {Object.entries(balances).map(([currency, amount]) => (
                   <div key={currency}>
                     {0 < amount
-                      ? `${friend?.name} ${t('ui.expense.user.owe')} ${t('actors.you_dativus').toLowerCase()}`
-                      : `${t('actors.you')} ${t('ui.expense.you.owe')} ${friend?.name}`}{' '}
-                    {toUIString(amount)} {currency}
+                      ? `${displayName(friend)} ${t('ui.expense.user.owe')} ${t('actors.you_dativus').toLowerCase()}`
+                      : `${t('actors.you')} ${t('ui.expense.you.owe')} ${displayName(friend)}`}{' '}
+                    {formatCurrency(amount, currency as any)}
                   </div>
                 ))}
               </div>

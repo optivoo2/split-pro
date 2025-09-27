@@ -20,7 +20,11 @@ const createMockUser = (id: number, name: string, email: string): User => ({
   currency: 'USD',
   emailVerified: null,
   image: null,
-  preferredLanguage: 'en',
+  preferredLanguage: 'pt',
+  plan: 'free' as any,
+  planExpiresAt: null,
+  onboardingCompleted: true,
+  onboardingAnswers: {} as any,
 });
 
 const user1: User = createMockUser(1, 'Alice', 'alice@example.com');

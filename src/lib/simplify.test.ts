@@ -11,7 +11,7 @@ interface MinimalEdge {
 
 const sortByIds = (a: GroupBalance, b: GroupBalance) => {
   if (a.userId === b.userId) {
-    return a.firendId - b.firendId;
+    return a.friendId - b.friendId;
   }
   return a.userId - b.userId;
 };
@@ -27,13 +27,13 @@ const edgeToGroupBalance = (edge: MinimalEdge): [GroupBalance, GroupBalance] => 
   return [
     {
       userId: edge.userOne,
-      firendId: edge.userTwo,
+      friendId: edge.userTwo,
       amount: edge.amount,
       ...base,
     },
     {
       userId: edge.userTwo,
-      firendId: edge.userOne,
+      friendId: edge.userOne,
       amount: 0n === edge.amount ? 0n : -edge.amount,
       ...base,
     },
@@ -48,7 +48,7 @@ const padWithZeroBalances: (balances: GroupBalance[], userCount: number) => Grou
   for (let userId = 0; userId < userCount; userId++) {
     for (let friendId = userId + 1; friendId < userCount; friendId++) {
       const found = balances.find(
-        (balance) => balance.userId === userId && balance.firendId === friendId,
+        (balance) => balance.userId === userId && balance.friendId === friendId,
       );
 
       if (!found) {

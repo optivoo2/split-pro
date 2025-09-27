@@ -4,6 +4,8 @@ import { useRouter } from 'next/router';
 import { EntityAvatar } from '../ui/avatar';
 import { clsx } from 'clsx';
 import { toUIString } from '~/utils/numbers';
+import { PixPaymentButton } from '../Pix/PixPaymentButton';
+import { useState } from 'react';
 
 export const BalanceEntry: React.FC<{
   entity: { name?: string | null; image?: string | null; email?: string | null };
@@ -15,35 +17,54 @@ export const BalanceEntry: React.FC<{
 }> = ({ entity, amount, isPositive, currency, id, hasMore }) => {
   const { t } = useTranslation();
   const router = useRouter();
+  const [showPixButton, setShowPixButton] = useState(false);
 
   const currentRoute = router.pathname;
+  const shouldShowPixButton = !isPositive && amount !== 0n;
 
   return (
-    <Link className="flex items-center justify-between" href={`${currentRoute}/${id}`}>
-      <div className="flex items-center gap-3">
-        <EntityAvatar entity={entity} size={35} />
-        <div className="text-foreground">{entity.name ?? entity.email}</div>
-      </div>
-      {0n === amount ? (
-        <div>
-          <p className="text-xs">{t('ui.settled_up')}</p>
+    <div className="flex flex-col gap-2">
+      <Link 
+        className="flex items-center justify-between" 
+        href={`${currentRoute}/${id}`}
+        onMouseEnter={() => setShowPixButton(true)}
+        onMouseLeave={() => setShowPixButton(false)}
+      >
+        <div className="flex items-center gap-3">
+          <EntityAvatar entity={entity} size={35} />
+          <div className="text-foreground">{entity.name ?? entity.email}</div>
         </div>
-      ) : (
-        <div>
-          <div
-            className={clsx(
-              'text-right text-xs',
-              isPositive ? 'text-emerald-500' : 'text-orange-600',
-            )}
-          >
-            {t('actors.you')} {t(`ui.expense.you.${isPositive ? 'lent' : 'owe'}`)}
+        {0n === amount ? (
+          <div>
+            <p className="text-xs">{t('ui.settled_up')}</p>
           </div>
-          <div className={`${isPositive ? 'text-emerald-500' : 'text-orange-600'} text-right`}>
-            {currency} {toUIString(amount)}
-            <span className="mt-0.5 text-xs">{hasMore ? '*' : ''}</span>
+        ) : (
+          <div>
+            <div
+              className={clsx(
+                'text-right text-xs',
+                isPositive ? 'text-emerald-500' : 'text-orange-600',
+              )}
+            >
+              {t('actors.you')} {t(`ui.expense.you.${isPositive ? 'lent' : 'owe'}`)}
+            </div>
+            <div className={`${isPositive ? 'text-emerald-500' : 'text-orange-600'} text-right`}>
+              {currency} {toUIString(amount)}
+              <span className="mt-0.5 text-xs">{hasMore ? '*' : ''}</span>
+            </div>
           </div>
+        )}
+      </Link>
+      
+      {shouldShowPixButton && (showPixButton || window.innerWidth <= 768) && (
+        <div className="flex justify-end px-2">
+          <PixPaymentButton
+            receiverId={id}
+            amount={BigInt(Math.abs(Number(amount)))}
+            receiverName={entity.name ?? entity.email ?? ''}
+          />
         </div>
       )}
-    </Link>
+    </div>
   );
 };
